@@ -77,7 +77,7 @@
 
     <!-- ==================== HEADER ==================== -->
     <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur border-b border-gold/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand / Logo -->
             <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group min-w-0">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gold/60 bg-navy-light flex items-center justify-center shadow-sm overflow-hidden shrink-0">
@@ -99,13 +99,13 @@
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-alabaster/90">
-                <a href="#code-club" class="hover:text-gold transition-colors">MK Code Club</a>
-                <a href="#curriculum" class="hover:text-gold transition-colors">Curriculum</a>
-                <a href="#leaders" class="hover:text-gold transition-colors">Leaders</a>
-                <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
-                <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
-                <a href="#admission" class="hover:text-gold transition-colors">Admission</a>
+            <nav id="desktop-nav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-alabaster/90">
+                <a href="#code-club" data-nav="code-club" class="nav-link relative py-1 hover:text-gold transition-colors">MK Code Club</a>
+                <a href="#curriculum" data-nav="curriculum" class="nav-link relative py-1 hover:text-gold transition-colors">Curriculum</a>
+                <a href="#leaders" data-nav="leaders" class="nav-link relative py-1 hover:text-gold transition-colors">Leaders</a>
+                <a href="#reviews" data-nav="reviews" class="nav-link relative py-1 hover:text-gold transition-colors">Reviews</a>
+                <a href="#faq" data-nav="faq" class="nav-link relative py-1 hover:text-gold transition-colors">FAQ</a>
+                <a href="#admission" data-nav="admission" class="nav-link relative py-1 hover:text-gold transition-colors">Admission</a>
             </nav>
 
             <!-- CTA + Mobile Menu Button -->
@@ -123,24 +123,24 @@
 
         <!-- Mobile / Tablet Navigation Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden bg-navy border-t border-gold/20 px-4 py-4 space-y-2">
-            <a href="#code-club" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">MK Code Club</a>
-            <a href="#curriculum" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Curriculum</a>
-            <a href="#leaders" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Leaders</a>
-            <a href="#reviews" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Reviews</a>
-            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">FAQ</a>
+            <a href="#code-club" data-nav="code-club" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium transition-colors">MK Code Club</a>
+            <a href="#curriculum" data-nav="curriculum" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium transition-colors">Curriculum</a>
+            <a href="#leaders" data-nav="leaders" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium transition-colors">Leaders</a>
+            <a href="#reviews" data-nav="reviews" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium transition-colors">Reviews</a>
+            <a href="#faq" data-nav="faq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium transition-colors">FAQ</a>
             <a href="#admission" class="block px-3 py-2.5 rounded-lg bg-copper text-white font-semibold text-center mt-2">Book Free Demo</a>
         </div>
     </header>
 
     <!-- ==================== HERO WITH 3D IT PROGRAMMING GLOBE ==================== -->
-    <section class="relative overflow-hidden bg-navy text-alabaster min-h-[540px] sm:min-h-[600px] flex items-center">
+    <section class="relative overflow-hidden bg-navy text-alabaster min-h-[540px] sm:min-h-[620px] xl:min-h-[700px] 2xl:min-h-[780px] flex items-center">
         <!-- 3D Rotating Fibonacci Wireframe Globe Canvas -->
         <canvas id="globe-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-100"></canvas>
-        <!-- Subtle gradient overlay for crisp text readability -->
-        <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/15 pointer-events-none"></div>
+        <!-- Subtle gradient overlay for crisp text readability while keeping the globe vivid -->
+        <div class="absolute inset-0 bg-gradient-to-r from-navy/80 via-navy/35 to-transparent pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
-            <div class="max-w-2xl">
+        <div class="relative z-10 w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-12 sm:py-16 lg:py-20">
+            <div class="max-w-2xl xl:max-w-3xl">
                 <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer"
                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-navy-light/80 text-[11px] sm:text-xs font-semibold text-gold-soft tracking-wide mb-5 sm:mb-6 hover:border-gold transition-colors">
                     <span class="w-2 h-2 rounded-full bg-copper shrink-0"></span>
@@ -185,8 +185,8 @@
     </section>
 
     <!-- ==================== MK CODE CLUB (LIVE PYTHON 3 & JS) ==================== -->
-    <section id="code-club" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="code-club" class="scroll-mt-20 py-8 sm:py-12 bg-alabaster">
+        <div class="w-full max-w-6xl xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <div class="text-center mb-6">
                 <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Real-Time Coding Lab</div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">MK Code Club</h2>
@@ -248,8 +248,8 @@
     </section>
 
     <!-- ==================== CURRICULUM (WITH POPUP MODAL) ==================== -->
-    <section id="curriculum" class="scroll-mt-20 py-8 sm:py-10 bg-white border-y border-navy/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="curriculum" class="scroll-mt-20 py-8 sm:py-12 bg-white border-y border-navy/10">
+        <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <div class="text-center mb-7">
                 <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Structured Learning Tracks</div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Explore Our Curriculum</h2>
@@ -335,8 +335,8 @@
     </section>
 
     <!-- ==================== LEADERS (KAVITHA FIRST, MURALIKRISHNAN SECOND) ==================== -->
-    <section id="leaders" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="leaders" class="scroll-mt-20 py-8 sm:py-12 bg-alabaster">
+        <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <div class="text-center mb-7">
                 <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Leadership &amp; Mentorship</div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Meet the Leaders of MK Coding Academy</h2>
@@ -436,8 +436,8 @@
     </section>
 
     <!-- ==================== PARENT & STUDENT REVIEWS ==================== -->
-    <section id="reviews" class="scroll-mt-20 py-8 sm:py-10 bg-white border-y border-navy/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="reviews" class="scroll-mt-20 py-8 sm:py-12 bg-white border-y border-navy/10">
+        <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
                 <div>
                     <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Verified Feedback</div>
@@ -504,8 +504,8 @@
     </section>
 
     <!-- ==================== FAQ ACCORDION ==================== -->
-    <section id="faq" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" class="scroll-mt-20 py-8 sm:py-12 bg-alabaster">
+        <div class="w-full max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
             <div class="text-center mb-7">
                 <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Common Questions</div>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Frequently Asked Questions</h2>
@@ -560,8 +560,8 @@
     </section>
 
     <!-- ==================== ADMISSION / WHATSAPP BOOKING FORM ==================== -->
-    <section id="admission" class="scroll-mt-20 py-8 sm:py-10 bg-navy text-alabaster">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="admission" class="scroll-mt-20 py-8 sm:py-12 bg-navy text-alabaster">
+        <div class="w-full max-w-6xl xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
             <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
                 <!-- Left Info -->
                 <div class="lg:col-span-2">
@@ -662,7 +662,7 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="bg-[#071426] text-alabaster/75 border-t border-gold/20 py-7">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center sm:text-left">
+        <div class="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center sm:text-left">
             <div>
                 &copy; 2026 <strong class="text-alabaster">MK Coding Academy</strong>. All rights reserved. Designed by <strong class="text-gold-soft">MK Technologies</strong>, A unit of <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/40 hover:text-gold">MK Infinites</a>.
             </div>
@@ -726,6 +726,55 @@
                 });
             }
 
+            /* ---------- Header Active Section Highlight (Scroll-Spy) ---------- */
+            const navSectionIds = ['code-club', 'curriculum', 'leaders', 'reviews', 'faq', 'admission'];
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function setActiveNav(activeId) {
+                navLinks.forEach(link => {
+                    const isActive = link.dataset.nav === activeId;
+                    link.classList.toggle('text-gold', isActive);
+                    link.classList.toggle('font-semibold', isActive);
+                    link.classList.toggle('after:content-[""]', isActive);
+                    link.classList.toggle('after:absolute', isActive);
+                    link.classList.toggle('after:left-0', isActive);
+                    link.classList.toggle('after:right-0', isActive);
+                    link.classList.toggle('after:-bottom-0.5', isActive);
+                    link.classList.toggle('after:h-0.5', isActive);
+                    link.classList.toggle('after:bg-gold', isActive);
+                    link.classList.toggle('after:rounded-full', isActive);
+                });
+                mobileNavLinks.forEach(link => {
+                    const isActive = link.dataset.nav === activeId;
+                    link.classList.toggle('bg-navy-light', isActive);
+                    link.classList.toggle('text-gold', isActive);
+                    link.classList.toggle('border-l-2', isActive);
+                    link.classList.toggle('border-gold', isActive);
+                });
+            }
+
+            function updateActiveNavOnScroll() {
+                const scrollPos = window.scrollY + 140;
+                let current = '';
+                for (const id of navSectionIds) {
+                    const section = document.getElementById(id);
+                    if (section && section.offsetTop <= scrollPos) {
+                        current = id;
+                    }
+                }
+                setActiveNav(current);
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => setActiveNav(link.dataset.nav));
+            });
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => setActiveNav(link.dataset.nav));
+            });
+            window.addEventListener('scroll', updateActiveNavOnScroll, { passive: true });
+            updateActiveNavOnScroll();
+
             /* ---------- 3D Fibonacci IT Programming Globe ---------- */
             const canvas = document.getElementById('globe-canvas');
             if (canvas) {
@@ -745,38 +794,38 @@
                 window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); buildPoints(); }, 150));
 
                 const points = [];
-                const numPoints = 48;
-                let radius = Math.min(w, h) * (w < 768 ? 0.44 : 0.56);
+                const numPoints = 60;
+                let radius = Math.min(w, h) * (w < 768 ? 0.46 : 0.62);
                 const labels = ['Python', 'SQL', 'HTML', 'CSS', 'JS', 'DAX', 'Java', 'Power BI'];
                 const phi = Math.PI * (3 - Math.sqrt(5));
 
                 function buildPoints() {
                     points.length = 0;
-                    radius = Math.min(w, h) * (w < 768 ? 0.44 : 0.56);
+                    radius = Math.min(w, h) * (w < 768 ? 0.46 : 0.62);
                     for (let i = 0; i < numPoints; i++) {
                         const y = 1 - (i / (numPoints - 1)) * 2;
                         const rAtY = Math.sqrt(1 - y * y);
                         const theta = phi * i;
                         const x = Math.cos(theta) * rAtY;
                         const z = Math.sin(theta) * rAtY;
-                        const isLabel = i % 6 === 0 && (i / 6) < labels.length;
+                        const isLabel = i % 7 === 0 && (i / 7) < labels.length;
                         points.push({
                             x: x * radius,
                             y: y * radius,
                             z: z * radius,
-                            c: isLabel ? '#D4AF37' : '#C86D3B',
-                            label: isLabel ? labels[i / 6] : ''
+                            c: isLabel ? '#E7C86B' : (i % 2 === 0 ? '#D4AF37' : '#E07B45'),
+                            label: isLabel ? labels[i / 7] : ''
                         });
                     }
                 }
                 buildPoints();
                 window.addEventListener('resize', buildPoints);
 
-                const stars = Array.from({ length: 42 }, () => ({
+                const stars = Array.from({ length: 70 }, () => ({
                     x: Math.random(),
                     y: Math.random(),
-                    s: Math.random() * 1.5 + 0.4,
-                    a: Math.random() * 0.5 + 0.15
+                    s: Math.random() * 1.8 + 0.5,
+                    a: Math.random() * 0.6 + 0.2
                 }));
 
                 let angleY = 0;
@@ -785,12 +834,25 @@
                 let targetMouseY = 0;
 
                 window.addEventListener('mousemove', (e) => {
-                    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
-                    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+                    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+                    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.35;
                 });
 
                 function animate3D() {
                     ctx.clearRect(0, 0, w, h);
+
+                    const cx = w < 1024 ? w * 0.5 : (w > 1600 ? w * 0.66 : w * 0.64);
+                    const cy = h * 0.5;
+
+                    // Soft radial ambient glow behind the globe
+                    const glow = ctx.createRadialGradient(cx, cy, radius * 0.08, cx, cy, radius * 1.35);
+                    glow.addColorStop(0, 'rgba(212, 175, 55, 0.22)');
+                    glow.addColorStop(0.5, 'rgba(200, 109, 59, 0.10)');
+                    glow.addColorStop(1, 'rgba(11, 31, 58, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2);
+                    ctx.fill();
 
                     // Ambient stars
                     stars.forEach(st => {
@@ -800,12 +862,10 @@
                         ctx.fill();
                     });
 
-                    angleY += 0.0045;
+                    angleY += 0.005;
                     const rotY = angleY + targetMouseX;
                     const rotX = angleX + targetMouseY;
-                    const cx = w < 1024 ? w * 0.5 : w * 0.62;
-                    const cy = h * 0.5;
-                    const fov = 560;
+                    const fov = Math.max(560, radius * 1.9);
 
                     const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
                     const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
@@ -826,16 +886,16 @@
                         };
                     });
 
-                    // Wireframe connections
-                    ctx.lineWidth = 1.05;
+                    // Wireframe connections (brighter & richer)
+                    ctx.lineWidth = 1.2;
                     for (let i = 0; i < projected.length; i++) {
                         for (let j = i + 1; j < projected.length; j++) {
                             const dx = projected[i].x - projected[j].x;
                             const dy = projected[i].y - projected[j].y;
                             const dist = Math.hypot(dx, dy);
-                            if (dist < radius * 0.58) {
-                                const alpha = (1 - dist / (radius * 0.58)) * 0.36;
-                                ctx.strokeStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
+                            if (dist < radius * 0.56) {
+                                const alpha = (1 - dist / (radius * 0.56)) * 0.52;
+                                ctx.strokeStyle = `rgba(231, 200, 107, ${alpha.toFixed(3)})`;
                                 ctx.beginPath();
                                 ctx.moveTo(projected[i].x, projected[i].y);
                                 ctx.lineTo(projected[j].x, projected[j].y);
@@ -844,20 +904,25 @@
                         }
                     }
 
-                    // Points & IT Programming Language Labels
+                    // Points & glowing IT Programming Language Labels
                     projected.sort((a, b) => a.z - b.z).forEach(pt => {
-                        const alpha = Math.max(0.4, Math.min(1, pt.scale));
+                        const alpha = Math.max(0.5, Math.min(1, pt.scale + 0.15));
                         ctx.globalAlpha = alpha;
                         ctx.fillStyle = pt.c;
+                        ctx.shadowColor = pt.label ? '#D4AF37' : 'transparent';
+                        ctx.shadowBlur = pt.label ? 12 : 0;
                         ctx.beginPath();
-                        ctx.arc(pt.x, pt.y, pt.label ? 4.2 * pt.scale : 2.6 * pt.scale, 0, Math.PI * 2);
+                        ctx.arc(pt.x, pt.y, pt.label ? 5.2 * pt.scale : 3 * pt.scale, 0, Math.PI * 2);
                         ctx.fill();
 
                         if (pt.label) {
-                            ctx.font = `700 ${Math.round(13 * pt.scale + 4)}px "Plus Jakarta Sans", sans-serif`;
-                            ctx.fillStyle = '#F7F4EC';
-                            ctx.fillText(pt.label, pt.x + 8, pt.y + 4);
+                            ctx.shadowColor = 'rgba(11, 31, 58, 0.9)';
+                            ctx.shadowBlur = 6;
+                            ctx.font = `700 ${Math.round(14 * pt.scale + 5)}px "Plus Jakarta Sans", sans-serif`;
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillText(pt.label, pt.x + 10, pt.y + 5);
                         }
+                        ctx.shadowBlur = 0;
                         ctx.globalAlpha = 1;
                     });
 
