@@ -2,11 +2,18 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MK Coding Academy — A Unit of MK Infinites</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MK Coding Academy | A Unit of MK Infinites</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Skulpt for in-browser Python 3 execution -->
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -16,76 +23,76 @@
                         'navy-light': '#132D52',
                         alabaster: '#F7F4EC',
                         gold: '#D4AF37',
-                        'gold-soft': '#E7C96A',
+                        'gold-soft': '#E7C86B',
                         copper: '#C86D3B',
-                        'copper-dark': '#B05B2E',
+                        'copper-dark': '#A85629'
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
                     }
                 }
             }
-        }
+        };
     </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-    <!-- Skulpt for Real-Time Python 3 Execution in Browser -->
-    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
-
     <style>
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
         body {
             background-color: #F7F4EC;
             color: #0B1F3A;
             font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        /* Prevent iOS Safari auto-zoom when tapping form inputs or code editor */
+        @media (max-width: 640px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
         }
         /* Subtle 3D tilt strictly for the MK Code Club live editor card */
-        .code-club-3d {
-            perspective: 1200px;
-        }
-        .code-club-3d-inner {
-            transition: transform 0.18s ease-out, box-shadow 0.25s ease;
+        .tilt-card {
+            transition: transform 0.25s ease-out;
             transform-style: preserve-3d;
         }
+        /* Custom scrollbar for code editor & output */
         .code-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
         }
         .code-scroll::-webkit-scrollbar-track {
-            background: #0B1F3A;
+            background: #071426;
         }
         .code-scroll::-webkit-scrollbar-thumb {
-            background: rgba(212, 175, 55, 0.45);
-            border-radius: 9999px;
+            background: #23416B;
+            border-radius: 4px;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-gold/30 selection:text-navy">
+<body id="top" class="bg-alabaster text-navy antialiased pt-16 sm:pt-20">
 
     <!-- ==================== HEADER ==================== -->
-    <header class="sticky top-0 z-50 bg-navy/95 backdrop-blur border-b border-gold/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand / Logo -->
-            <a href="#top" class="flex items-center gap-3 shrink-0 group">
-                <div class="w-10 h-10 rounded-xl border border-gold/60 bg-navy-light flex items-center justify-center shadow-sm overflow-hidden">
+            <a href="#top" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gold/60 bg-navy-light flex items-center justify-center shadow-sm overflow-hidden shrink-0">
                     <img src="https://raw.githubusercontent.com/mkinfinites-erp/MKCodingAcademy/main/logo.png" alt="MK Coding Academy Logo" class="w-full h-full object-contain p-0.5"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                    <svg viewBox="0 0 40 40" class="w-7 h-7 hidden" fill="none" aria-label="MK Coding Academy Logo">
+                    <svg viewBox="0 0 40 40" class="w-6 h-6 sm:w-7 sm:h-7 hidden" fill="none" aria-label="MK Coding Academy Logo">
                         <path d="M9 28V12L17 22L25 12V28" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M25 20L32 12M25 20L32 28" stroke="#C86D3B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </div>
-                <div class="leading-tight">
-                    <div class="font-serif font-bold text-alabaster text-base sm:text-lg tracking-wide whitespace-nowrap">
+                <div class="leading-tight min-w-0">
+                    <div class="font-serif font-bold text-alabaster text-sm sm:text-lg tracking-wide truncate">
                         MK Coding Academy
                     </div>
-                    <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-gold-soft/90 whitespace-nowrap">
+                    <div class="text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] text-gold-soft/90 truncate">
                         A Unit of <span class="underline decoration-gold/50">MK Infinites</span>
                     </div>
                 </div>
@@ -93,20 +100,20 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-alabaster/90">
-                <a href="#code-club" class="hover:text-gold transition-colors whitespace-nowrap">MK Code Club</a>
-                <a href="#curriculum" class="hover:text-gold transition-colors whitespace-nowrap">Curriculum</a>
-                <a href="#leaders" class="hover:text-gold transition-colors whitespace-nowrap">Leaders</a>
-                <a href="#reviews" class="hover:text-gold transition-colors whitespace-nowrap">Reviews</a>
-                <a href="#faq" class="hover:text-gold transition-colors whitespace-nowrap">FAQ</a>
-                <a href="#admission" class="hover:text-gold transition-colors whitespace-nowrap">Admission</a>
+                <a href="#code-club" class="hover:text-gold transition-colors">MK Code Club</a>
+                <a href="#curriculum" class="hover:text-gold transition-colors">Curriculum</a>
+                <a href="#leaders" class="hover:text-gold transition-colors">Leaders</a>
+                <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
+                <a href="#faq" class="hover:text-gold transition-colors">FAQ</a>
+                <a href="#admission" class="hover:text-gold transition-colors">Admission</a>
             </nav>
 
             <!-- CTA + Mobile Menu Button -->
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="#admission" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-white text-sm font-semibold shadow-sm transition-all whitespace-nowrap">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <a href="#admission" class="hidden sm:inline-flex items-center px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-white text-xs sm:text-sm font-semibold shadow-md transition-colors">
                     Book Free Demo
                 </a>
-                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-alabaster hover:bg-navy-light border border-gold/25" aria-label="Toggle menu">
+                <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-xl border border-gold/40 text-alabaster hover:bg-navy-light transition-colors" aria-label="Toggle Menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -114,129 +121,126 @@
             </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-navy-light border-t border-gold/20 px-4 py-4 space-y-2">
-            <a href="#code-club" class="block py-2 text-alabaster hover:text-gold font-medium">MK Code Club</a>
-            <a href="#curriculum" class="block py-2 text-alabaster hover:text-gold font-medium">Curriculum</a>
-            <a href="#leaders" class="block py-2 text-alabaster hover:text-gold font-medium">Leaders</a>
-            <a href="#reviews" class="block py-2 text-alabaster hover:text-gold font-medium">Reviews</a>
-            <a href="#faq" class="block py-2 text-alabaster hover:text-gold font-medium">FAQ</a>
-            <a href="#admission" class="block py-2 text-alabaster hover:text-gold font-medium">Admission</a>
-            <a href="#admission" class="mt-2 block text-center py-2.5 rounded-xl bg-copper text-white font-semibold">Book Free Demo</a>
+        <!-- Mobile / Tablet Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy border-t border-gold/20 px-4 py-4 space-y-2">
+            <a href="#code-club" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">MK Code Club</a>
+            <a href="#curriculum" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Curriculum</a>
+            <a href="#leaders" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Leaders</a>
+            <a href="#reviews" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">Reviews</a>
+            <a href="#faq" class="block px-3 py-2.5 rounded-lg text-alabaster/90 hover:bg-navy-light hover:text-gold font-medium">FAQ</a>
+            <a href="#admission" class="block px-3 py-2.5 rounded-lg bg-copper text-white font-semibold text-center mt-2">Book Free Demo</a>
         </div>
     </header>
 
     <!-- ==================== HERO WITH 3D IT PROGRAMMING GLOBE ==================== -->
-    <section id="top" class="relative overflow-hidden bg-navy text-alabaster">
-        <!-- 3D Rotating Fibonacci Globe Canvas -->
-        <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-85"></canvas>
+    <section class="relative overflow-hidden bg-navy text-alabaster min-h-[540px] sm:min-h-[600px] flex items-center">
+        <!-- 3D Rotating Fibonacci Wireframe Globe Canvas -->
+        <canvas id="globe-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-100"></canvas>
         <!-- Subtle gradient overlay for crisp text readability -->
-        <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/35 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/55 to-navy/15 pointer-events-none"></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 w-full">
             <div class="max-w-2xl">
                 <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-navy-light/80 text-xs font-semibold text-gold-soft tracking-wide mb-6 hover:border-gold transition-colors">
-                    <span class="w-2 h-2 rounded-full bg-copper"></span>
-                    A Unit of MK Infinites &bull; www.mkinfinites.com
+                   class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-navy-light/80 text-[11px] sm:text-xs font-semibold text-gold-soft tracking-wide mb-5 sm:mb-6 hover:border-gold transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-copper shrink-0"></span>
+                    <span>A Unit of MK Infinites &bull; www.mkinfinites.com</span>
                 </a>
 
-                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
                     Python for All Ages.<br/>
                     <span class="text-gold">Learn. Build. Succeed.</span>
                 </h1>
 
-                <p class="mt-5 text-base sm:text-lg text-alabaster/80 leading-relaxed max-w-xl">
+                <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-alabaster/80 leading-relaxed max-w-xl">
                     Live online, hands-on training from <strong class="text-white">Basic to Advanced</strong> Python, SQL, Web Development &amp; Power BI DAX—tailored for school students, CBSE Grades 11–12, college learners, and working professionals.
                 </p>
 
-                <div class="mt-8 flex flex-wrap gap-3.5">
-                    <a href="#admission" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-copper hover:bg-copper-dark text-white font-semibold shadow-lg transition-all">
+                <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                    <a href="#admission" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-copper hover:bg-copper-dark text-white font-semibold shadow-lg transition-all text-center">
                         Book a Free Demo Class
                     </a>
-                    <a href="#code-club" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold/50 bg-navy-light/70 hover:bg-navy-light text-gold-soft font-semibold transition-all">
+                    <a href="#code-club" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-gold/50 bg-navy-light/70 hover:bg-navy-light text-gold-soft font-semibold transition-all text-center">
                         Try MK Code Club Live
                     </a>
                 </div>
 
                 <!-- Key Trust Strip -->
-                <div class="mt-10 pt-8 border-t border-gold/20 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+                <div class="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-gold/20 grid grid-cols-3 gap-3 sm:gap-8 max-w-lg">
                     <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">1-on-1</div>
-                        <div class="text-xs sm:text-sm text-alabaster/70 mt-1">&amp; Small Batches</div>
+                        <div class="font-serif text-xl sm:text-3xl font-bold text-gold">1-on-1</div>
+                        <div class="text-[11px] sm:text-sm text-alabaster/70 mt-1">&amp; Small Batches</div>
                     </div>
                     <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">All Ages</div>
-                        <div class="text-xs sm:text-sm text-alabaster/70 mt-1">Basic to Advanced</div>
+                        <div class="font-serif text-xl sm:text-3xl font-bold text-gold">All Ages</div>
+                        <div class="text-[11px] sm:text-sm text-alabaster/70 mt-1">Basic to Advanced</div>
                     </div>
                     <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</div>
-                        <div class="text-xs sm:text-sm text-alabaster/70 mt-1">Hands-On Coding</div>
+                        <div class="font-serif text-xl sm:text-3xl font-bold text-gold">100%</div>
+                        <div class="text-[11px] sm:text-sm text-alabaster/70 mt-1">Hands-On Coding</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== MK CODE CLUB (LIVE PYTHON 3 & JS RUNNER) ==================== -->
+    <!-- ==================== MK CODE CLUB (LIVE PYTHON 3 & JS) ==================== -->
     <section id="code-club" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-6">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Real-Time Coding Lab</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">MK Code Club</h2>
-                <p class="text-navy/75 mt-2 text-sm sm:text-base">
-                    Write your own Python 3 or JavaScript program right here and click <strong>Run Code</strong> (or press <code class="px-1.5 py-0.5 rounded bg-navy/10 font-mono text-xs">Ctrl+Enter</code>) to see live output.
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-6">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Real-Time Coding Lab</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">MK Code Club</h2>
+                <p class="mt-2 text-navy/75 text-sm sm:text-base max-w-xl mx-auto">
+                    Write your own Python 3 or JavaScript program right here and click <strong>Run Code</strong> (or press <kbd class="px-1.5 py-0.5 text-xs bg-white border border-navy/20 rounded">Ctrl+Enter</kbd>) to see live output.
                 </p>
             </div>
 
-            <div class="code-club-3d max-w-4xl mx-auto">
-                <div id="code-club-card" class="code-club-3d-inner rounded-2xl overflow-hidden shadow-2xl border border-gold/40 bg-navy text-alabaster">
-                    <!-- Top Toolbar -->
-                    <div class="px-4 sm:px-6 py-3.5 bg-navy-light border-b border-gold/25 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-copper"></span>
-                            <span class="w-3 h-3 rounded-full bg-gold"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
-                            <span class="ml-2 text-xs font-mono text-alabaster/70">mk_code_club.py</span>
-                        </div>
+            <div id="code-club-card" class="tilt-card rounded-2xl bg-navy text-alabaster shadow-2xl border border-gold/35 overflow-hidden">
+                <!-- Editor Top Bar -->
+                <div class="px-4 sm:px-6 py-3 bg-[#071426] border-b border-gold/20 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                        <span id="editor-filename" class="ml-2 text-xs font-mono text-gold-soft/90">mk_code_club.py</span>
+                    </div>
 
-                        <!-- Language Toggle -->
-                        <div class="flex items-center gap-2">
-                            <button type="button" data-lang="python" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gold text-navy transition-colors">Python 3</button>
-                            <button type="button" data-lang="javascript" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy text-alabaster/80 border border-gold/30 hover:border-gold transition-colors">JavaScript</button>
+                    <!-- Language Switcher -->
+                    <div class="flex items-center gap-1.5 bg-navy-light p-1 rounded-xl border border-gold/20">
+                        <button type="button" data-lang="python" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gold text-navy transition-colors">Python 3</button>
+                        <button type="button" data-lang="javascript" class="lang-btn px-3 py-1 rounded-lg text-xs font-semibold text-alabaster/80 hover:text-white transition-colors">JavaScript</button>
+                    </div>
+                </div>
+
+                <!-- Sample Snippets Bar -->
+                <div class="px-4 sm:px-6 py-2.5 bg-navy-light/60 border-b border-gold/15 flex flex-wrap items-center gap-2">
+                    <button type="button" data-snippet="custom" class="snippet-btn px-3 py-1 rounded-lg text-xs font-semibold bg-copper text-white">Write Your Own Code</button>
+                    <button type="button" data-snippet="hello" class="snippet-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy/70 text-alabaster/85 hover:text-gold">Hello &amp; Loops</button>
+                    <button type="button" data-snippet="fibonacci" class="snippet-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy/70 text-alabaster/85 hover:text-gold">Fibonacci</button>
+                    <button type="button" data-snippet="grade" class="snippet-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy/70 text-alabaster/85 hover:text-gold">Grade Calc</button>
+                </div>
+
+                <!-- Editor Area -->
+                <div class="p-3.5 sm:p-6">
+                    <textarea id="code-editor" rows="8" spellcheck="false"
+                        class="w-full rounded-xl bg-[#071426] border border-gold/25 p-3 sm:p-4 font-mono text-xs sm:text-sm text-emerald-200 focus:outline-none focus:border-gold code-scroll resize-y"></textarea>
+
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span id="terminal-status" class="text-xs font-mono text-gold-soft">Ready &mdash; Python 3 (Skulpt)</span>
+                        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                            <button id="clear-code-btn" type="button" class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl border border-gold/35 text-alabaster/90 hover:bg-navy-light text-xs font-semibold transition-colors">
+                                Clear
+                            </button>
+                            <button id="run-code-btn" type="button" class="flex-1 sm:flex-none px-5 py-2.5 sm:py-2 rounded-xl bg-copper hover:bg-copper-dark text-white text-xs sm:text-sm font-semibold shadow transition-colors">
+                                &#9654; Run Code
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Snippet Tabs -->
-                    <div class="px-4 sm:px-6 py-2.5 bg-navy border-b border-gold/15 flex flex-wrap items-center gap-2">
-                        <button type="button" data-tab="custom" class="code-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-copper text-white transition-colors">Write Your Own Code</button>
-                        <button type="button" data-tab="loops" class="code-tab px-3 py-1.5 rounded-lg text-xs font-medium text-alabaster/80 hover:bg-navy-light transition-colors">Hello &amp; Loops</button>
-                        <button type="button" data-tab="fib" class="code-tab px-3 py-1.5 rounded-lg text-xs font-medium text-alabaster/80 hover:bg-navy-light transition-colors">Fibonacci</button>
-                        <button type="button" data-tab="grade" class="code-tab px-3 py-1.5 rounded-lg text-xs font-medium text-alabaster/80 hover:bg-navy-light transition-colors">Grade Calc</button>
-                    </div>
-
-                    <!-- Editor Area -->
-                    <div class="p-4 sm:p-6">
-                        <textarea id="code-editor" rows="8" spellcheck="false"
-                            class="w-full rounded-xl bg-[#071426] border border-gold/25 p-4 font-mono text-sm text-emerald-200 focus:outline-none focus:border-gold code-scroll resize-y"></textarea>
-
-                        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-                            <span id="terminal-status" class="text-xs font-mono text-gold-soft">Ready &mdash; Python 3 (Skulpt)</span>
-                            <div class="flex items-center gap-2.5">
-                                <button id="clear-code-btn" type="button" class="px-4 py-2 rounded-xl border border-gold/35 text-alabaster/90 hover:bg-navy-light text-xs font-semibold transition-colors">
-                                    Clear
-                                </button>
-                                <button id="run-code-btn" type="button" class="px-5 py-2 rounded-xl bg-copper hover:bg-copper-dark text-white text-xs sm:text-sm font-semibold shadow transition-colors">
-                                    &#9654; Run Code
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Live Output Terminal -->
-                        <div class="mt-4 rounded-xl bg-[#061120] border border-gold/20 p-4">
-                            <div class="text-[11px] font-mono uppercase tracking-wider text-gold/80 mb-2">Output Console</div>
-                            <pre id="terminal-output" class="font-mono text-xs text-alabaster/85 whitespace-pre-wrap break-words min-h-[72px] max-h-[160px] overflow-y-auto code-scroll">&gt; Click "Run Code" to execute your program...</pre>
-                        </div>
+                    <!-- Output Console -->
+                    <div class="mt-4 rounded-xl bg-[#050E1B] border border-gold/20 p-3 sm:p-4">
+                        <div class="text-[10px] uppercase tracking-widest text-alabaster/50 mb-1.5 font-semibold">Output Console</div>
+                        <pre id="code-output" class="font-mono text-xs sm:text-sm text-alabaster/90 whitespace-pre-wrap min-h-[56px] max-h-48 overflow-y-auto code-scroll">&gt; Click "Run Code" to execute your program...</pre>
                     </div>
                 </div>
             </div>
@@ -244,188 +248,186 @@
     </section>
 
     <!-- ==================== CURRICULUM (WITH POPUP MODAL) ==================== -->
-    <section id="curriculum" class="scroll-mt-20 py-8 sm:py-10 bg-white/70 border-y border-gold/20">
+    <section id="curriculum" class="scroll-mt-20 py-8 sm:py-10 bg-white border-y border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-7">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Comprehensive Curriculum</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Courses &amp; Technologies</h2>
-                <p class="text-navy/75 mt-2 text-sm sm:text-base">
-                    Click any course card below to open the detailed syllabus, module breakdown, and hands-on capstone project.
+            <div class="text-center mb-7">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Structured Learning Tracks</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Explore Our Curriculum</h2>
+                <p class="mt-2 text-navy/75 text-sm sm:text-base max-w-2xl mx-auto">
+                    Click any course card below to view the detailed syllabus, key topics, and recommended learner profile.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Python Flagship -->
-                <button type="button" data-course="python" class="course-card text-left rounded-2xl p-6 bg-navy text-alabaster border border-gold/50 shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                <!-- Python -->
+                <button type="button" data-course="python" class="course-card text-left rounded-2xl p-6 bg-navy text-alabaster border border-gold/40 shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-copper text-white text-[11px] font-bold uppercase tracking-wider">Flagship &bull; All Ages</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4 text-gold-soft">Python Programming</h3>
-                        <p class="text-sm text-alabaster/80 mt-2 leading-relaxed">
-                            Basic to Advanced hands-on training: logic, loops, functions, OOPs, file handling, and real-world mini projects.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold-soft mb-2">Flagship &bull; All Ages</span>
+                        <h3 class="font-serif text-2xl font-bold">Python (Basic to Advanced)</h3>
+                        <p class="mt-2.5 text-sm text-alabaster/80 leading-relaxed">
+                            Logic building, loops, functions, OOPs, file handling, mini-projects, and automation scripts.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-gold flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-gold-soft">View Syllabus &rarr;</span>
                 </button>
 
-                <!-- CBSE Grades 11-12 -->
-                <button type="button" data-course="cbse" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <!-- CBSE CS/IP -->
+                <button type="button" data-course="cbse" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-navy/15 shadow-sm hover:border-gold hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">School Track</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">CBSE Grades 11–12 (CS / IP)</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            Board-focused coaching covering Python, Pandas, Matplotlib, SQL, and practical record / viva preparation.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-copper mb-2">Board Exam Track</span>
+                        <h3 class="font-serif text-2xl font-bold">CBSE Grades 11–12 (CS / IP)</h3>
+                        <p class="mt-2.5 text-sm text-navy/75 leading-relaxed">
+                            Full NCERT syllabus coverage with Python, MySQL, Pandas, Matplotlib, and board-style practicals.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-copper">View Syllabus &rarr;</span>
                 </button>
 
                 <!-- SQL -->
-                <button type="button" data-course="sql" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <button type="button" data-course="sql" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-navy/15 shadow-sm hover:border-gold hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">Data &amp; Databases</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">SQL &amp; Data Handling</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            Database design, SELECT queries, JOINs, aggregations, constraints, and Python–SQL connectivity projects.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-copper mb-2">Data Handling</span>
+                        <h3 class="font-serif text-2xl font-bold">SQL &amp; Relational Databases</h3>
+                        <p class="mt-2.5 text-sm text-navy/75 leading-relaxed">
+                            Database design, SELECT queries, joins, aggregations, constraints, and Python–SQL connectivity.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-copper">View Syllabus &rarr;</span>
                 </button>
 
                 <!-- HTML & CSS -->
-                <button type="button" data-course="htmlcss" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <button type="button" data-course="web" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-navy/15 shadow-sm hover:border-gold hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">Web Foundations</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">HTML &amp; CSS</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            Semantic page structure, responsive Flexbox &amp; Grid layouts, modern typography, and portfolio site building.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-copper mb-2">Web Foundations</span>
+                        <h3 class="font-serif text-2xl font-bold">HTML &amp; CSS</h3>
+                        <p class="mt-2.5 text-sm text-navy/75 leading-relaxed">
+                            Semantic structure, Flexbox &amp; Grid layouts, typography, and responsive mobile-first design.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-copper">View Syllabus &rarr;</span>
                 </button>
 
                 <!-- JavaScript -->
-                <button type="button" data-course="javascript" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <button type="button" data-course="js" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-navy/15 shadow-sm hover:border-gold hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">Interactive Web</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">JavaScript</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            DOM manipulation, events, form validation, dynamic UI logic, and front-end scripting fundamentals.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-copper mb-2">Interactive Web</span>
+                        <h3 class="font-serif text-2xl font-bold">JavaScript</h3>
+                        <p class="mt-2.5 text-sm text-navy/75 leading-relaxed">
+                            DOM manipulation, event handling, form validation, dynamic UI logic, and front-end scripting.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-copper">View Syllabus &rarr;</span>
                 </button>
 
                 <!-- Power BI with DAX -->
-                <button type="button" data-course="powerbi" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <button type="button" data-course="powerbi" class="course-card text-left rounded-2xl p-6 bg-alabaster text-navy border border-navy/15 shadow-sm hover:border-gold hover:-translate-y-1 transition-all flex flex-col justify-between h-full">
                     <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">Analytics &amp; BI</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">Power BI with DAX</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            Data modeling, calculated measures, time-intelligence DAX formulas, and interactive business dashboards.
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-copper mb-2">Analytics &amp; Reporting</span>
+                        <h3 class="font-serif text-2xl font-bold">Power BI with DAX</h3>
+                        <p class="mt-2.5 text-sm text-navy/75 leading-relaxed">
+                            Data modeling, calculated measures, time-intelligence DAX formulas, and interactive dashboards.
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
-                </button>
-            </div>
-
-            <!-- Full-width centered Java card on larger screens -->
-            <div class="mt-6 flex justify-center">
-                <button type="button" data-course="java" class="course-card w-full sm:w-1/2 lg:w-1/3 text-left rounded-2xl p-6 bg-alabaster text-navy border border-gold/35 shadow-sm hover:border-copper hover:-translate-y-1 transition-all flex flex-col justify-between">
-                    <div>
-                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-bold uppercase tracking-wider">OOPs &amp; Apps</span>
-                        <h3 class="font-serif text-2xl font-bold mt-4">Java Programming</h3>
-                        <p class="text-sm text-navy/75 mt-2 leading-relaxed">
-                            Core syntax, Object-Oriented Programming principles, exception handling, and structured application logic.
-                        </p>
-                    </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 text-xs font-semibold text-copper flex items-center justify-between">
-                        <span>View Full Syllabus</span><span>&rarr;</span>
-                    </div>
+                    <span class="mt-5 inline-flex items-center text-xs font-semibold text-copper">View Syllabus &rarr;</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- ==================== LEADERS (KAVITHA S R FIRST, MURALIKRISHNAN P SECOND) ==================== -->
+    <!-- ==================== LEADERS (KAVITHA FIRST, MURALIKRISHNAN SECOND) ==================== -->
     <section id="leaders" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-7">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Leadership &amp; Mentorship</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Meet the Leaders of MK Coding Academy</h2>
-                <p class="text-navy/75 mt-2 text-sm sm:text-base">
-                    Driven by real software engineering experience, patient CBSE pedagogy, and a commitment to every learner's growth.
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-7">
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Leadership &amp; Mentorship</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Meet the Leaders of MK Coding Academy</h2>
+                <p class="mt-2 text-navy/75 text-sm sm:text-base max-w-2xl mx-auto">
+                    A proud unit of <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="underline decoration-copper font-semibold text-navy hover:text-copper">MK Infinites</a>, built on real software engineering experience, patient CBSE pedagogy, and a commitment to every learner's growth.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
                 <!-- Kavitha S R (First — Co-Founder & Lead Educator) -->
-                <div class="rounded-2xl p-6 sm:p-8 bg-navy text-alabaster border border-gold/40 shadow-xl flex flex-col sm:flex-row gap-6 items-start h-full">
-                    <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl border border-gold/60 bg-navy-light overflow-hidden flex items-center justify-center">
-                        <img src="https://raw.githubusercontent.com/mkinfinites-erp/MKCodingAcademy/main/kavitha.jpg" alt="Kavitha S R" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                        <div class="hidden flex-col items-center justify-center text-gold-soft w-full h-full p-2 text-center">
-                            <svg class="w-10 h-10 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/>
+                <div class="rounded-2xl p-5 sm:p-8 bg-navy text-alabaster border border-gold/40 shadow-xl flex flex-col sm:flex-row gap-5 sm:gap-6 items-start h-full">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl border-2 border-gold/60 bg-navy-light overflow-hidden flex items-center justify-center">
+                        <img src="https://raw.githubusercontent.com/mkinfinites-erp/MKCodingAcademy/main/kavitha.jpg" alt="Kavitha S R"
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="hidden w-full h-full flex-col items-center justify-center text-gold-soft p-2 text-center">
+                            <svg class="w-10 h-10 mb-1 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
                             </svg>
-                            <span class="text-[9px] font-mono tracking-widest uppercase">Kavitha S R</span>
+                            <span class="text-[10px] font-semibold tracking-wider uppercase">Kavitha S R</span>
                         </div>
                     </div>
-                    <div class="flex flex-col h-full justify-between">
+
+                    <div class="flex flex-col flex-1 h-full justify-between">
                         <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-soft text-[11px] font-semibold uppercase tracking-wider">
+                            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold-soft text-[11px] font-bold uppercase tracking-wider mb-3">
                                 Co-Founder &amp; Lead Educator
                             </span>
-                            <h3 class="font-serif text-2xl font-bold mt-3">Kavitha S R</h3>
-                            <p class="text-xs text-gold-soft/90 mt-1">B.Tech IT (PSG College of Technology) &bull; B.Ed.</p>
-                            <p class="text-sm text-alabaster/80 mt-3 leading-relaxed">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Kavitha S R</h3>
+                            <p class="text-sm text-gold-soft/90 font-medium mt-1">B.Tech IT (PSG College of Technology) &bull; B.Ed.</p>
+                            <p class="mt-3 text-sm text-alabaster/80 leading-relaxed">
                                 Brings <strong class="text-white">6 years in IT development</strong> and <strong class="text-white">5 years teaching CBSE Grades 11–12</strong> (Python, HTML, CSS, SQL, DAX), turning complex coding concepts into simple, hands-on mastery.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-gold/25 grid grid-cols-3 gap-3 text-xs">
-                            <div><div class="font-serif font-bold text-gold text-base">6+ Yrs</div><div class="text-alabaster/65">IT Dev</div></div>
-                            <div><div class="font-serif font-bold text-gold text-base">5+ Yrs</div><div class="text-alabaster/65">CBSE Teaching</div></div>
-                            <div><div class="font-serif font-bold text-gold text-base">PSG Tech</div><div class="text-alabaster/65">Alumni</div></div>
+
+                        <div class="mt-5 pt-4 border-t border-gold/20 grid grid-cols-3 gap-3 text-left">
+                            <div>
+                                <div class="font-serif text-lg font-bold text-gold">6+ Yrs</div>
+                                <div class="text-[11px] text-alabaster/65">IT Dev</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg font-bold text-gold">5+ Yrs</div>
+                                <div class="text-[11px] text-alabaster/65">CBSE Teaching</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg font-bold text-gold">PSG Tech</div>
+                                <div class="text-[11px] text-alabaster/65">Alumni</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Muralikrishnan P (Second — Founder) -->
-                <div class="rounded-2xl p-6 sm:p-8 bg-white text-navy border border-gold/40 shadow-lg flex flex-col sm:flex-row gap-6 items-start h-full">
-                    <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl border border-copper/50 bg-alabaster overflow-hidden flex items-center justify-center">
-                        <img src="https://raw.githubusercontent.com/mkinfinites-erp/MKCodingAcademy/main/murali.PNG" alt="Muralikrishnan P" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                        <div class="hidden flex-col items-center justify-center text-navy/60 w-full h-full p-2 text-center">
-                            <svg class="w-10 h-10 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0"/>
+                <div class="rounded-2xl p-5 sm:p-8 bg-white text-navy border border-gold/40 shadow-lg flex flex-col sm:flex-row gap-5 sm:gap-6 items-start h-full">
+                    <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 rounded-2xl border-2 border-copper/40 bg-alabaster overflow-hidden flex items-center justify-center">
+                        <img src="https://raw.githubusercontent.com/mkinfinites-erp/MKCodingAcademy/main/murali.PNG" alt="Muralikrishnan P"
+                             class="w-full h-full object-cover object-top"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="hidden w-full h-full flex-col items-center justify-center text-navy/60 p-2 text-center">
+                            <svg class="w-10 h-10 mb-1 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
                             </svg>
-                            <span class="text-[9px] font-mono tracking-widest uppercase">Muralikrishnan P</span>
+                            <span class="text-[10px] font-semibold tracking-wider uppercase">Muralikrishnan P</span>
                         </div>
                     </div>
-                    <div class="flex flex-col h-full justify-between">
+
+                    <div class="flex flex-col flex-1 h-full justify-between">
                         <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-copper/10 border border-copper/30 text-copper text-[11px] font-semibold uppercase tracking-wider">
+                            <span class="inline-block px-3 py-1 rounded-full bg-copper/10 border border-copper/30 text-copper text-[11px] font-bold uppercase tracking-wider mb-3">
                                 Founder
                             </span>
-                            <h3 class="font-serif text-2xl font-bold mt-3">Muralikrishnan P</h3>
-                            <p class="text-xs text-copper mt-1">Founder &bull; MK Infinites</p>
-                            <p class="text-sm text-navy/75 mt-3 leading-relaxed">
-                                Leads strategic growth, batch operations, and parent/student success across <strong>MK Infinites &amp; MK Coding Academy</strong>, ensuring smooth onboarding and high-touch support for every learner.
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Muralikrishnan P</h3>
+                            <p class="text-sm text-copper font-medium mt-1">B.Tech IT (PSG College of Technology) &bull; Founder, MK Infinites</p>
+                            <p class="mt-3 text-sm text-navy/80 leading-relaxed">
+                                Working software professional serving as a <strong class="text-navy">Solution Architect at MK Technologies</strong> and <strong class="text-navy">Founder of MK Infinites</strong>, managing all units of MK Infinites including MK Coding Academy.
                             </p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-gold/30 grid grid-cols-3 gap-3 text-xs">
-                            <div><div class="font-serif font-bold text-navy text-base">Strategy</div><div class="text-navy/60">&amp; Growth</div></div>
-                            <div><div class="font-serif font-bold text-navy text-base">Operations</div><div class="text-navy/60">&amp; Batches</div></div>
-                            <div><div class="font-serif font-bold text-navy text-base">Success</div><div class="text-navy/60">Students &amp; Parents</div></div>
+
+                        <div class="mt-5 pt-4 border-t border-navy/10 grid grid-cols-3 gap-3 text-left">
+                            <div>
+                                <div class="font-serif text-lg font-bold text-navy">PSG Tech</div>
+                                <div class="text-[11px] text-navy/60">B.Tech IT</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg font-bold text-navy">Architect</div>
+                                <div class="text-[11px] text-navy/60">MK Technologies</div>
+                            </div>
+                            <div>
+                                <div class="font-serif text-lg font-bold text-navy">All Units</div>
+                                <div class="text-[11px] text-navy/60">MK Infinites</div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -433,76 +435,68 @@
         </div>
     </section>
 
-    <!-- ==================== PARENT & STUDENT REVIEWS + GOOGLE LINK ==================== -->
-    <section id="reviews" class="scroll-mt-20 py-8 sm:py-10 bg-white/70 border-y border-gold/20">
+    <!-- ==================== PARENT & STUDENT REVIEWS ==================== -->
+    <section id="reviews" class="scroll-mt-20 py-8 sm:py-10 bg-white border-y border-navy/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
-                <div class="max-w-2xl">
-                    <p class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Parent &amp; Student Proof</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Feedback That Builds Trust</h2>
-                    <p class="text-navy/75 mt-1.5 text-sm sm:text-base">
-                        Hear directly from parents and learners about our 1-on-1 attention, Python clarity, and practical project mentoring.
-                    </p>
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Verified Feedback</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">What Parents &amp; Students Say</h2>
                 </div>
                 <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy hover:bg-navy-light text-gold-soft text-sm font-semibold border border-gold/40 shadow-sm transition-colors shrink-0">
-                    <span>&#9733; Read Our Google Reviews</span>
-                    <span>&rarr;</span>
+                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-navy text-alabaster hover:bg-navy-light text-sm font-semibold shadow-sm transition-colors self-start md:self-auto">
+                    <span class="text-gold">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span>Read Google Reviews</span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Video Testimonial Slot -->
-                <div class="rounded-2xl overflow-hidden bg-navy text-alabaster border border-gold/40 shadow-lg flex flex-col">
-                    <div class="aspect-video bg-[#071426] flex items-center justify-center relative">
-                        <video controls class="w-full h-full object-cover" poster="">
-                            <source src="assets/parent-feedback.mp4" type="video/mp4" />
-                        </video>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none bg-navy/60">
-                            <div class="w-12 h-12 rounded-full bg-copper/90 flex items-center justify-center mb-3 shadow">
-                                <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                            <div class="text-xs font-semibold text-gold-soft uppercase tracking-wider">Parent Video Testimonial</div>
-                            <div class="text-[11px] text-alabaster/70 mt-1">Add <code>assets/parent-feedback.mp4</code> in Git</div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <!-- Video Testimonial Card -->
+                <div class="rounded-2xl bg-navy text-alabaster border border-gold/40 p-5 flex flex-col justify-between shadow-lg">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold-soft mb-2">Parent Video Story</span>
+                        <div class="relative rounded-xl overflow-hidden bg-[#071426] border border-gold/25 aspect-video flex items-center justify-center">
+                            <video controls preload="metadata" class="w-full h-full object-cover" poster="https://placehold.co/640x360/0B1F3A/D4AF37?text=Parent+Video+Feedback">
+                                <source src="assets/parent-feedback.mp4" type="video/mp4" />
+                                Your browser does not support HTML5 video.
+                            </video>
                         </div>
-                    </div>
-                    <div class="p-5">
-                        <div class="font-serif font-bold text-lg text-gold-soft">Verified Parent Feedback</div>
-                        <p class="text-xs text-alabaster/75 mt-1">Recorded feedback from our online Python &amp; CBSE batch families.</p>
+                        <p class="mt-3 text-xs text-alabaster/75 leading-relaxed">
+                            Video testimonials will be embedded here shortly via YouTube Unlisted / Google Drive links for fast loading.
+                        </p>
                     </div>
                 </div>
 
                 <!-- Written Review 1 -->
-                <div class="rounded-2xl p-6 bg-alabaster border border-gold/35 shadow-sm flex flex-col justify-between">
+                <div class="rounded-2xl bg-alabaster border border-navy/10 p-6 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="text-gold text-lg tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                        <p class="text-sm text-navy/85 leading-relaxed">
-                            "Kavitha ma'am explains Python concepts with patience and real-time coding examples. My child gained complete confidence in logic building and CBSE practicals."
+                        <div class="text-gold text-base mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="text-sm text-navy/85 leading-relaxed italic">
+                            "Kavitha ma'am explains every Python and SQL concept with immense patience. My daughter went from hesitating with code to confidently scoring top marks in her CBSE computer science exams."
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 flex items-center justify-between text-xs">
-                        <div>
-                            <div class="font-bold text-navy">Parent of CBSE Grade 11–12 Student</div>
-                            <div class="text-navy/60">Live Online Batch</div>
-                        </div>
-                        <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="text-copper font-semibold hover:underline">Google &rarr;</a>
+                    <div class="mt-5 pt-4 border-t border-navy/10">
+                        <div class="font-bold text-sm text-navy">Verified Parent Review</div>
+                        <div class="text-xs text-navy/60">CBSE Grade 12 &bull; Python &amp; SQL</div>
                     </div>
                 </div>
 
                 <!-- Written Review 2 -->
-                <div class="rounded-2xl p-6 bg-alabaster border border-gold/35 shadow-sm flex flex-col justify-between">
+                <div class="rounded-2xl bg-alabaster border border-navy/10 p-6 flex flex-col justify-between shadow-sm">
                     <div>
-                        <div class="text-gold text-lg tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                        <p class="text-sm text-navy/85 leading-relaxed">
-                            "Small batch size makes a huge difference. Every doubt is cleared live on screen, and the hands-on mini projects keep students genuinely excited to code."
+                        <div class="text-gold text-base mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="text-sm text-navy/85 leading-relaxed italic">
+                            "Unlike crowded online platforms, MK Coding Academy actually checks every line of code the student writes. The live 1-on-1 attention and regular parent updates make a huge difference."
                         </p>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-gold/25 flex items-center justify-between text-xs">
+                    <div class="mt-5 pt-4 border-t border-navy/10 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-bold text-navy">Parent &amp; Working Learner Review</div>
-                            <div class="text-navy/60">1-on-1 &amp; Small Batch</div>
+                            <div class="font-bold text-sm text-navy">Verified Parent Review</div>
+                            <div class="text-xs text-navy/60">Python Foundation Track</div>
                         </div>
-                        <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="text-copper font-semibold hover:underline">Google &rarr;</a>
+                        <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-copper hover:underline">
+                            Google &rarr;
+                        </a>
                     </div>
                 </div>
             </div>
@@ -511,208 +505,220 @@
 
     <!-- ==================== FAQ ACCORDION ==================== -->
     <section id="faq" class="scroll-mt-20 py-8 sm:py-10 bg-alabaster">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-7">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Common Questions</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Frequently Asked Questions</h2>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-copper">Common Questions</div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1.5">Frequently Asked Questions</h2>
             </div>
 
-            <div class="space-y-4">
-                <div class="faq-item rounded-2xl bg-white border border-gold/35 overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/60 transition-colors">
+            <div class="space-y-3" id="faq-list">
+                <!-- FAQ 1: Why choose MK Coding Academy -->
+                <div class="faq-item rounded-2xl bg-white border border-navy/10 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/50 transition-colors">
                         <span>Why choose MK Coding Academy over large online coding platforms?</span>
                         <span class="faq-icon text-copper text-xl font-bold shrink-0">+</span>
                     </button>
-                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/80 leading-relaxed border-t border-gold/15 pt-3">
-                        Unlike crowded 50-student batches or pre-recorded videos, MK Coding Academy focuses on <strong>1-on-1 and small interactive batches</strong> led directly by <strong>Kavitha S R</strong> (B.Tech IT, PSG Tech; B.Ed.; 6 yrs IT development &amp; 5 yrs CBSE teaching). Every learner writes code live, gets immediate doubt-clearing, and builds practical projects tailored to their exact pace and goal.
+                    <div class="faq-content hidden px-5 sm:px-6 pb-5 text-sm text-navy/80 leading-relaxed">
+                        Large platforms often rely on pre-recorded videos or rotating tutors with 15+ students per batch. At <strong>MK Coding Academy</strong> (a unit of MK Infinites), every learner gets <strong>1-on-1 or small-batch live mentoring</strong> directly from <strong>Kavitha S R</strong> (B.Tech IT from PSG Tech, B.Ed., 6+ years IT industry experience, 5+ years CBSE teaching). We focus on genuine logic building, real-time debugging, and consistent parent feedback—not rushed scripts.
                     </div>
                 </div>
 
-                <div class="faq-item rounded-2xl bg-white border border-gold/35 overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/60 transition-colors">
-                        <span>Who can join the Python programming classes?</span>
+                <!-- FAQ 2 -->
+                <div class="faq-item rounded-2xl bg-white border border-navy/10 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/50 transition-colors">
+                        <span>Who can join the Python and coding classes?</span>
                         <span class="faq-icon text-copper text-xl font-bold shrink-0">+</span>
                     </button>
-                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/80 leading-relaxed border-t border-gold/15 pt-3">
-                        Classes are open to <strong>all age groups</strong>—from school beginners and CBSE Grades 11–12 students (CS / IP) to college learners, working adults, and career switchers. Training starts from core fundamentals and scales smoothly to advanced projects.
+                    <div class="faq-content hidden px-5 sm:px-6 pb-5 text-sm text-navy/80 leading-relaxed">
+                        Our courses are designed for <strong>all ages</strong>: school students building strong foundations, CBSE Grades 11–12 (CS &amp; IP) board exam aspirants, college students preparing for placements, and working professionals upskilling in Python, SQL, or Power BI with DAX.
                     </div>
                 </div>
 
-                <div class="faq-item rounded-2xl bg-white border border-gold/35 overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/60 transition-colors">
-                        <span>Are weekday and weekend slots available?</span>
+                <!-- FAQ 3 -->
+                <div class="faq-item rounded-2xl bg-white border border-navy/10 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/50 transition-colors">
+                        <span>Are the classes live online or recorded?</span>
                         <span class="faq-icon text-copper text-xl font-bold shrink-0">+</span>
                     </button>
-                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/80 leading-relaxed border-t border-gold/15 pt-3">
-                        Yes. We offer flexible live online weekday and weekend timings for students across India as well as NRI / GCC learners in different time zones.
+                    <div class="faq-content hidden px-5 sm:px-6 pb-5 text-sm text-navy/80 leading-relaxed">
+                        Every class is <strong>100% live online and interactive</strong>. Students share their screen, write code live during sessions, ask questions immediately, and receive hands-on practice tasks after every lesson.
                     </div>
                 </div>
 
-                <div class="faq-item rounded-2xl bg-white border border-gold/35 overflow-hidden shadow-sm">
-                    <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/60 transition-colors">
-                        <span>How do I book a demo class?</span>
+                <!-- FAQ 4 -->
+                <div class="faq-item rounded-2xl bg-white border border-navy/10 overflow-hidden shadow-sm">
+                    <button type="button" class="faq-toggle w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-navy hover:bg-alabaster/50 transition-colors">
+                        <span>How do I book a free demo class and check batch timings?</span>
                         <span class="faq-icon text-copper text-xl font-bold shrink-0">+</span>
                     </button>
-                    <div class="faq-content hidden px-6 pb-5 text-sm text-navy/80 leading-relaxed border-t border-gold/15 pt-3">
-                        Fill out the Admissions form below or message us directly on WhatsApp at <strong>+91 98805 11174</strong> with the student's age/grade, preferred course, and convenient slot.
+                    <div class="faq-content hidden px-5 sm:px-6 pb-5 text-sm text-navy/80 leading-relaxed">
+                        Simply fill out the <strong>Book a Free Demo</strong> form below—it sends your enquiry directly to our official WhatsApp (<strong>+91 98805 11174</strong>) so we can schedule a convenient weekday or weekend slot right away.
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== ADMISSIONS / WHATSAPP BOOKING FORM ==================== -->
-    <section id="admission" class="scroll-mt-20 py-8 sm:py-12 bg-navy text-alabaster">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
-            <div class="lg:col-span-2">
-                <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-soft">Admissions Open</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 leading-tight">Book Your Free Demo Class</h2>
-                <p class="text-sm text-alabaster/80 mt-4 leading-relaxed">
-                    Share your learning goal and preferred timing. Submitting opens a ready-to-send WhatsApp enquiry directly to our admissions desk.
-                </p>
-
-                <div class="mt-8 space-y-4 text-sm">
-                    <div class="flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-xl bg-navy-light border border-gold/40 flex items-center justify-center text-gold">&#9742;</span>
-                        <div>
-                            <div class="text-xs text-alabaster/60">Call / WhatsApp</div>
-                            <a href="tel:+919880511174" class="font-semibold text-white hover:text-gold">+91 98805 11174</a>
+    <!-- ==================== ADMISSION / WHATSAPP BOOKING FORM ==================== -->
+    <section id="admission" class="scroll-mt-20 py-8 sm:py-10 bg-navy text-alabaster">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+                <!-- Left Info -->
+                <div class="lg:col-span-2">
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-soft">Start Your Journey</div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1.5">Book a Free Demo Class</h2>
+                    <p class="mt-3 text-sm text-alabaster/80 leading-relaxed">
+                        Experience our hands-on teaching style first-hand. Share your details and we'll confirm your free live session via WhatsApp.
+                    </p>
+                    <div class="mt-6 space-y-3 text-sm">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy-light border border-gold/30 flex items-center justify-center text-gold shrink-0">&#9742;</span>
+                            <span>+91 98805 11174</span>
                         </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-xl bg-navy-light border border-gold/40 flex items-center justify-center text-gold">&#127760;</span>
-                        <div>
-                            <div class="text-xs text-alabaster/60">Mode</div>
-                            <div class="font-semibold text-white">Live Online &bull; Across India &amp; Global</div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy-light border border-gold/30 flex items-center justify-center text-gold shrink-0">&#9733;</span>
+                            <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 hover:text-gold">
+                                View Our Google Reviews
+                            </a>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy-light border border-gold/30 flex items-center justify-center text-gold shrink-0">&#127760;</span>
+                            <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/50 hover:text-gold">
+                                www.mkinfinites.com
+                            </a>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScDbE2hBzKyX6E0XtG2u469JWjs0WwRu1Hc8ucCkc73ZrH_Zg/viewform?usp=publish-editor"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gold/50 bg-navy-light hover:bg-navy-light/80 text-gold-soft text-xs sm:text-sm font-semibold transition-colors">
+                                <span>&#128221; Open Official Registration Form</span>
+                            </a>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="lg:col-span-3 rounded-2xl bg-alabaster text-navy p-6 sm:p-8 shadow-2xl border border-gold/40">
-                <form id="booking-form" class="space-y-4">
-                    <div>
-                        <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Student / Parent Name *</label>
-                        <input id="student-name" type="text" required placeholder="e.g., Krishvitha MK"
-                               class="w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm focus:outline-none focus:border-copper" />
+                <!-- Right Form -->
+                <form id="demo-form" class="lg:col-span-3 rounded-2xl bg-alabaster text-navy p-5 sm:p-7 shadow-2xl border border-gold/40 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Student Name *</label>
+                            <input id="student-name" type="text" required placeholder="e.g., Krishvitha MK"
+                                class="w-full rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-copper" />
+                        </div>
+                        <div>
+                            <label for="student-phone" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">WhatsApp / Phone *</label>
+                            <input id="student-phone" type="tel" required placeholder="e.g., 98805 11174"
+                                class="w-full rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-copper" />
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="age-group" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Age Group / Category</label>
-                            <select id="age-group" class="w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm focus:outline-none focus:border-copper">
-                                <option>School Beginner (Kids / Junior)</option>
-                                <option>CBSE Grades 11–12 (CS / IP)</option>
-                                <option>College Student</option>
-                                <option>Working Adult / Career Switcher</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="course-select" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Course Interest</label>
-                            <select id="course-select" class="w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm focus:outline-none focus:border-copper">
-                                <option value="Python Programming">Python Programming (Basic to Advanced)</option>
-                                <option value="CBSE Grades 11–12 (CS / IP)">CBSE Grades 11–12 (CS / IP)</option>
-                                <option value="SQL & Data Handling">SQL &amp; Data Handling</option>
+                            <label for="course-select" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Course Interested In *</label>
+                            <select id="course-select" required class="w-full rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-copper">
+                                <option value="Python (Basic to Advanced)">Python (Basic to Advanced)</option>
+                                <option value="CBSE Grades 11-12 (CS / IP)">CBSE Grades 11–12 (CS / IP)</option>
+                                <option value="SQL & Relational Databases">SQL &amp; Relational Databases</option>
                                 <option value="HTML & CSS">HTML &amp; CSS</option>
                                 <option value="JavaScript">JavaScript</option>
                                 <option value="Power BI with DAX">Power BI with DAX</option>
-                                <option value="Java Programming">Java Programming</option>
+                                <option value="Java">Java</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="learner-level" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Learner Category</label>
+                            <select id="learner-level" class="w-full rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-copper">
+                                <option value="School Student (Grades 5-10)">School Student (Grades 5–10)</option>
+                                <option value="CBSE Grade 11-12">CBSE Grade 11–12</option>
+                                <option value="College Student">College Student</option>
+                                <option value="Working Professional">Working Professional</option>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label for="preferred-slot" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Preferred Batch Slot</label>
-                        <select id="preferred-slot" class="w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm focus:outline-none focus:border-copper">
-                            <option>Weekday Evening</option>
-                            <option>Weekend Batch</option>
-                            <option>1-on-1 Flexible Timing</option>
-                        </select>
+                        <label for="student-notes" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Preferred Timing / Message</label>
+                        <textarea id="student-notes" rows="2" placeholder="Optional: weekday evenings, weekends, goals..."
+                            class="w-full rounded-xl border border-navy/20 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-copper resize-none"></textarea>
                     </div>
 
-                    <div>
-                        <label for="student-notes" class="block text-xs font-bold uppercase tracking-wider text-navy/80 mb-1.5">Message (Optional)</label>
-                        <textarea id="student-notes" rows="2" placeholder="Share current level or any questions..."
-                                  class="w-full rounded-xl border border-gold/40 bg-white px-4 py-3 text-sm focus:outline-none focus:border-copper"></textarea>
-                    </div>
+                    <div id="form-feedback" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 text-xs font-medium"></div>
 
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-copper hover:bg-copper-dark text-white font-semibold shadow-md transition-all">
-                        Confirm &amp; Send on WhatsApp (98805 11174)
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-copper hover:bg-copper-dark text-white font-semibold shadow-lg transition-colors">
+                        Send Enquiry on WhatsApp
                     </button>
+                    <p class="text-center text-xs text-navy/65">
+                        Prefer our registration form?
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLScDbE2hBzKyX6E0XtG2u469JWjs0WwRu1Hc8ucCkc73ZrH_Zg/viewform?usp=publish-editor"
+                           target="_blank" rel="noopener noreferrer"
+                           class="font-semibold text-copper underline hover:text-copper-dark">
+                            Fill out the Google Form
+                        </a>
+                    </p>
                 </form>
-
-                <div id="booking-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900"></div>
             </div>
         </div>
     </section>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-[#071426] text-alabaster/75 py-10 border-t border-gold/25">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="text-center sm:text-left">
-                <div class="font-serif font-bold text-alabaster text-sm">MK Coding Academy</div>
-                <div class="mt-0.5">
-                    A Unit of <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="text-gold-soft hover:underline">MK Infinites (www.mkinfinites.com)</a> &bull; Live Online Classes Across India
-                </div>
-                <div class="mt-1.5 text-alabaster/60">
-                    &copy; 2026 MK Coding Academy. All rights reserved. Designed by MK Technologies, A unit of MK Infinites.
-                </div>
+    <footer class="bg-[#071426] text-alabaster/75 border-t border-gold/20 py-7">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-center sm:text-left">
+            <div>
+                &copy; 2026 <strong class="text-alabaster">MK Coding Academy</strong>. All rights reserved. Designed by <strong class="text-gold-soft">MK Technologies</strong>, A unit of <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="underline decoration-gold/40 hover:text-gold">MK Infinites</a>.
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-5">
-                <a href="#code-club" class="hover:text-gold">MK Code Club</a>
-                <a href="#curriculum" class="hover:text-gold">Curriculum</a>
-                <a href="#leaders" class="hover:text-gold">Leaders</a>
-                <a href="#reviews" class="hover:text-gold">Reviews</a>
-                <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="hover:text-gold">Google Reviews</a>
-                <a href="tel:+919880511174" class="text-gold-soft font-semibold">98805 11174</a>
+            <div class="flex items-center gap-4">
+                <a href="https://share.google/sAKdNMZymxWslvzoc" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Google Reviews</a>
+                <a href="https://www.mkinfinites.com" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">MK Infinites</a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Quick Button -->
-    <a href="https://wa.me/919880511174?text=Hello%20MK%20Coding%20Academy!%20I%20would%20like%20to%20know%20more%20about%20the%20coding%20classes."
-       target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-       class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105">
-        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919880511174?text=Hi%20MK%20Coding%20Academy!%20I%20would%20like%20to%20enquire%20about%20a%20free%20demo%20class."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       style="bottom: max(1.25rem, env(safe-area-inset-bottom)); right: max(1.25rem, env(safe-area-inset-right));"
+       class="fixed z-40 w-13 h-13 sm:w-14 sm:h-14 p-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition-transform hover:scale-105">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 005.86 1.5h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.42zM12.07 21.8h-.01a9.84 9.84 0 01-5.02-1.37l-.36-.21-3.68.96.98-3.58-.23-.37a9.83 9.83 0 01-1.51-5.25c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.89a9.8 9.8 0 012.88 6.97c0 5.44-4.43 9.81-9.87 9.81zm5.41-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
         </svg>
     </a>
 
     <!-- ==================== CURRICULUM POPUP MODAL ==================== -->
-    <div id="course-modal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-alabaster text-navy rounded-2xl max-w-lg w-full shadow-2xl border border-gold/50 overflow-hidden">
-            <div class="px-6 py-4 bg-navy text-alabaster flex items-center justify-between border-b border-gold/30">
+    <div id="course-modal" class="hidden fixed inset-0 z-50 bg-navy/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-alabaster text-navy rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-gold/50 overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 bg-navy text-alabaster flex items-center justify-between border-b border-gold/30 shrink-0">
                 <div>
                     <div id="modal-tag" class="text-[11px] font-bold uppercase tracking-widest text-gold-soft"></div>
-                    <h3 id="modal-title" class="font-serif text-2xl font-bold mt-0.5"></h3>
+                    <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold mt-0.5"></h3>
                 </div>
-                <button id="close-modal-btn" type="button" class="text-alabaster/80 hover:text-gold text-2xl leading-none px-2" aria-label="Close">&times;</button>
+                <button id="close-modal-btn" type="button" class="text-alabaster/80 hover:text-gold text-2xl leading-none p-2" aria-label="Close">&times;</button>
             </div>
-            <div class="p-6 space-y-4">
-                <p id="modal-desc" class="text-sm text-navy/80 leading-relaxed"></p>
+            <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+                <p id="modal-desc" class="text-sm text-navy/85 leading-relaxed"></p>
                 <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-copper mb-2">Key Modules Covered</div>
-                    <ul id="modal-modules" class="space-y-1.5 text-sm text-navy/90 list-disc pl-5"></ul>
+                    <div class="text-xs font-bold uppercase tracking-wider text-copper mb-2">Key Topics Covered</div>
+                    <ul id="modal-topics" class="space-y-1.5 text-sm text-navy/90 list-disc pl-5"></ul>
                 </div>
-                <div class="rounded-xl bg-white border border-gold/30 p-3.5 text-xs text-navy/85">
-                    <strong class="text-navy">Hands-On Capstone:</strong> <span id="modal-project"></span>
-                </div>
-                <div class="pt-2 flex flex-wrap gap-3 justify-end">
-                    <button id="modal-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl border border-navy/20 text-sm font-semibold hover:bg-white">Close</button>
-                    <button id="modal-book-btn" type="button" class="px-5 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-white text-sm font-semibold">Book Demo for This Course</button>
+                <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                    <a href="#admission" id="modal-book-btn" class="flex-1 text-center py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-white text-sm font-semibold transition-colors">
+                        Book Free Demo
+                    </a>
+                    <button id="modal-dismiss-btn" type="button" class="px-5 py-2.5 rounded-xl border border-navy/20 text-navy text-sm font-semibold hover:bg-white transition-colors">
+                        Close
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
+    <!-- ==================== SCRIPTS ==================== -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // ---------- Mobile Menu ----------
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        (function () {
+            /* ---------- Mobile Menu Toggle ---------- */
+            const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', () => {
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
                     mobileMenu.classList.toggle('hidden');
                 });
                 mobileMenu.querySelectorAll('a').forEach(link => {
@@ -720,102 +726,116 @@
                 });
             }
 
-            // ---------- 3D Interactive Fibonacci Globe with IT Language Labels ----------
-            const canvas = document.getElementById('hero-3d-canvas');
+            /* ---------- 3D Fibonacci IT Programming Globe ---------- */
+            const canvas = document.getElementById('globe-canvas');
             if (canvas) {
                 const ctx = canvas.getContext('2d');
-                let w = 0, h = 0;
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const mouse = { x: 0, y: 0 };
-
+                let w = 0, h = 0, dpr = 1;
                 function resizeCanvas() {
                     const rect = canvas.parentElement.getBoundingClientRect();
-                    w = rect.width;
-                    h = rect.height;
-                    canvas.width = w * dpr;
-                    canvas.height = h * dpr;
+                    dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    w = Math.max(rect.width, 320);
+                    h = Math.max(rect.height, 420);
+                    canvas.width = Math.round(w * dpr);
+                    canvas.height = Math.round(h * dpr);
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 }
                 resizeCanvas();
                 window.addEventListener('resize', resizeCanvas);
+                window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); buildPoints(); }, 150));
 
-                canvas.parentElement.addEventListener('mousemove', (e) => {
-                    const rect = canvas.parentElement.getBoundingClientRect();
-                    mouse.x = (e.clientX - rect.left - w / 2) / (w / 2);
-                    mouse.y = (e.clientY - rect.top - h / 2) / (h / 2);
-                });
-
-                const labels = ['Python', 'SQL', 'HTML', 'CSS', 'JS', 'DAX', 'Java', 'Power BI'];
-                const numPoints = 48;
-                const radius = Math.min(w, h) * 0.36;
                 const points = [];
+                const numPoints = 48;
+                let radius = Math.min(w, h) * (w < 768 ? 0.44 : 0.56);
+                const labels = ['Python', 'SQL', 'HTML', 'CSS', 'JS', 'DAX', 'Java', 'Power BI'];
                 const phi = Math.PI * (3 - Math.sqrt(5));
 
-                for (let i = 0; i < numPoints; i++) {
-                    const y = 1 - (i / (numPoints - 1)) * 2;
-                    const rAtY = Math.sqrt(1 - y * y);
-                    const theta = phi * i;
-                    const x = Math.cos(theta) * rAtY;
-                    const z = Math.sin(theta) * rAtY;
-                    const isLabel = i % 6 === 0 && (i / 6) < labels.length;
-                    points.push({
-                        x: x * radius,
-                        y: y * radius,
-                        z: z * radius,
-                        c: isLabel ? '#D4AF37' : '#C86D3B',
-                        label: isLabel ? labels[i / 6] : ''
-                    });
+                function buildPoints() {
+                    points.length = 0;
+                    radius = Math.min(w, h) * (w < 768 ? 0.44 : 0.56);
+                    for (let i = 0; i < numPoints; i++) {
+                        const y = 1 - (i / (numPoints - 1)) * 2;
+                        const rAtY = Math.sqrt(1 - y * y);
+                        const theta = phi * i;
+                        const x = Math.cos(theta) * rAtY;
+                        const z = Math.sin(theta) * rAtY;
+                        const isLabel = i % 6 === 0 && (i / 6) < labels.length;
+                        points.push({
+                            x: x * radius,
+                            y: y * radius,
+                            z: z * radius,
+                            c: isLabel ? '#D4AF37' : '#C86D3B',
+                            label: isLabel ? labels[i / 6] : ''
+                        });
+                    }
                 }
+                buildPoints();
+                window.addEventListener('resize', buildPoints);
 
-                const stars = Array.from({ length: 36 }, () => ({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    r: Math.random() * 1.4 + 0.4,
-                    s: Math.random() * 0.35 + 0.1
+                const stars = Array.from({ length: 42 }, () => ({
+                    x: Math.random(),
+                    y: Math.random(),
+                    s: Math.random() * 1.5 + 0.4,
+                    a: Math.random() * 0.5 + 0.15
                 }));
 
                 let angleY = 0;
-                let angleX = 0.22;
+                let angleX = 0.2;
+                let targetMouseX = 0;
+                let targetMouseY = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+                    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+                });
 
                 function animate3D() {
                     ctx.clearRect(0, 0, w, h);
 
-                    const targetX = 0.22 + mouse.y * 0.28;
-                    angleY += 0.0032 + mouse.x * 0.004;
-                    angleX += (targetX - angleX) * 0.05;
+                    // Ambient stars
+                    stars.forEach(st => {
+                        ctx.fillStyle = `rgba(231, 200, 107, ${st.a})`;
+                        ctx.beginPath();
+                        ctx.arc(st.x * w, st.y * h, st.s, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
 
-                    const cosY = Math.cos(angleY);
-                    const sinY = Math.sin(angleY);
-                    const cosX = Math.cos(angleX);
-                    const sinX = Math.sin(angleX);
-                    const cx = w < 768 ? w * 0.5 : w * 0.74;
-                    const cy = h * 0.52;
+                    angleY += 0.0045;
+                    const rotY = angleY + targetMouseX;
+                    const rotX = angleX + targetMouseY;
+                    const cx = w < 1024 ? w * 0.5 : w * 0.62;
+                    const cy = h * 0.5;
                     const fov = 560;
 
-                    const projected = points.map(pt => {
-                        const x1 = pt.x * cosY - pt.z * sinY;
-                        const z1 = pt.z * cosY + pt.x * sinY;
-                        const y1 = pt.y * cosX - z1 * sinX;
-                        const z2 = z1 * cosX + pt.y * sinX;
-                        const scale = fov / (fov + z2);
+                    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+                    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+                    const projected = points.map(p => {
+                        let x1 = p.x * cosY - p.z * sinY;
+                        let z1 = p.z * cosY + p.x * sinY;
+                        let y2 = p.y * cosX - z1 * sinX;
+                        let z2 = z1 * cosX + p.y * sinX;
+                        const scale = fov / (fov + z2 + radius);
                         return {
                             x: cx + x1 * scale,
-                            y: cy + y1 * scale,
+                            y: cy + y2 * scale,
                             z: z2,
-                            s: scale,
-                            c: pt.c,
-                            label: pt.label
+                            scale,
+                            c: p.c,
+                            label: p.label
                         };
                     });
 
                     // Wireframe connections
-                    ctx.strokeStyle = 'rgba(212, 175, 55, 0.18)';
-                    ctx.lineWidth = 1;
+                    ctx.lineWidth = 1.05;
                     for (let i = 0; i < projected.length; i++) {
                         for (let j = i + 1; j < projected.length; j++) {
-                            const dist = Math.hypot(projected[i].x - projected[j].x, projected[i].y - projected[j].y);
-                            if (dist < 76) {
-                                ctx.globalAlpha = (1 - dist / 76) * 0.35;
+                            const dx = projected[i].x - projected[j].x;
+                            const dy = projected[i].y - projected[j].y;
+                            const dist = Math.hypot(dx, dy);
+                            if (dist < radius * 0.58) {
+                                const alpha = (1 - dist / (radius * 0.58)) * 0.36;
+                                ctx.strokeStyle = `rgba(212, 175, 55, ${alpha.toFixed(3)})`;
                                 ctx.beginPath();
                                 ctx.moveTo(projected[i].x, projected[i].y);
                                 ctx.lineTo(projected[j].x, projected[j].y);
@@ -824,342 +844,263 @@
                         }
                     }
 
-                    // Nodes + IT language labels
-                    projected.sort((a, b) => b.z - a.z);
-                    projected.forEach(p => {
-                        ctx.fillStyle = p.c;
-                        ctx.globalAlpha = Math.max(0.18, Math.min(0.95, p.s * 0.95));
+                    // Points & IT Programming Language Labels
+                    projected.sort((a, b) => a.z - b.z).forEach(pt => {
+                        const alpha = Math.max(0.4, Math.min(1, pt.scale));
+                        ctx.globalAlpha = alpha;
+                        ctx.fillStyle = pt.c;
                         ctx.beginPath();
-                        ctx.arc(p.x, p.y, Math.max(1.3, p.s * 2.8), 0, Math.PI * 2);
+                        ctx.arc(pt.x, pt.y, pt.label ? 4.2 * pt.scale : 2.6 * pt.scale, 0, Math.PI * 2);
                         ctx.fill();
 
-                        if (p.label) {
-                            ctx.font = `600 ${Math.max(10, Math.round(p.s * 13))}px "JetBrains Mono", monospace`;
-                            ctx.fillStyle = '#E7C96A';
-                            ctx.globalAlpha = Math.max(0.28, Math.min(0.95, p.s * 0.9));
-                            ctx.fillText(p.label, p.x + 8, p.y + 4);
+                        if (pt.label) {
+                            ctx.font = `700 ${Math.round(13 * pt.scale + 4)}px "Plus Jakarta Sans", sans-serif`;
+                            ctx.fillStyle = '#F7F4EC';
+                            ctx.fillText(pt.label, pt.x + 8, pt.y + 4);
                         }
+                        ctx.globalAlpha = 1;
                     });
-
-                    // Ambient drifting stars
-                    ctx.fillStyle = '#E7C96A';
-                    stars.forEach(st => {
-                        st.y -= st.s;
-                        if (st.y < 0) {
-                            st.y = h;
-                            st.x = Math.random() * w;
-                        }
-                        ctx.globalAlpha = 0.25;
-                        ctx.beginPath();
-                        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-                        ctx.fill();
-                    });
-                    ctx.globalAlpha = 1;
 
                     requestAnimationFrame(animate3D);
                 }
-
                 animate3D();
             }
 
-            // ---------- Subtle 3D Tilt strictly on MK Code Club Card ----------
-            const codeClubCard = document.getElementById('code-club-card');
-            if (codeClubCard) {
-                codeClubCard.addEventListener('mousemove', (e) => {
-                    const rect = codeClubCard.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    codeClubCard.style.transform = `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
+            /* ---------- Subtle 3D Tilt on MK Code Club Card ---------- */
+            const clubCard = document.getElementById('code-club-card');
+            if (clubCard && window.matchMedia('(pointer: fine)').matches) {
+                clubCard.addEventListener('mousemove', (e) => {
+                    const r = clubCard.getBoundingClientRect();
+                    const x = (e.clientX - r.left) / r.width - 0.5;
+                    const y = (e.clientY - r.top) / r.height - 0.5;
+                    clubCard.style.transform = `perspective(1200px) rotateY(${x * 3}deg) rotateX(${-y * 3}deg)`;
                 });
-                codeClubCard.addEventListener('mouseleave', () => {
-                    codeClubCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                clubCard.addEventListener('mouseleave', () => {
+                    clubCard.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg)';
                 });
             }
 
-            // ---------- MK Code Club (Python 3 via Skulpt + JavaScript) ----------
+            /* ---------- MK Code Club (Python 3 via Skulpt + JavaScript) ---------- */
             const snippets = {
                 python: {
                     custom: `# Write your own Python 3 code below!\nname = "MK Coding Academy"\nprint(f"Welcome to {name}!")\nfor i in range(1, 4):\n    print(f"Lesson {i}: Learn. Build. Succeed.")`,
-                    loops: `for i in range(1, 6):\n    print(f"Step {i}: Keep coding in Python!")`,
-                    fib: `a, b = 0, 1\nseq = []\nfor _ in range(8):\n    seq.append(a)\n    a, b = b, a + b\nprint("Fibonacci:", seq)`,
-                    grade: `score = 92\nif score >= 90:\n    print("Grade: A+ (Outstanding!)")\nelif score >= 75:\n    print("Grade: A (Great work!)")\nelse:\n    print("Keep practicing!")`
+                    hello: `students = ["Aarav", "Diya", "Krishvitha"]\nfor s in students:\n    print(f"Hello, {s}! Happy coding.")`,
+                    fibonacci: `a, b = 0, 1\nresult = []\nfor _ in range(8):\n    result.append(a)\n    a, b = b, a + b\nprint("Fibonacci Series:", result)`,
+                    grade: `score = 94\nif score >= 90:\n    grade = "A+ (Distinction)"\nelif score >= 75:\n    grade = "A"\nelse:\n    grade = "B"\nprint(f"Score: {score} -> Grade: {grade}")`
                 },
                 javascript: {
-                    custom: `// Write your own JavaScript code below!\nconst academy = "MK Coding Academy";\nconsole.log(\`Welcome to \${academy}!\`);\nfor (let i = 1; i <= 3; i++) {\n  console.log(\`Lesson \${i}: Learn. Build. Succeed.\`);\n}`,
-                    loops: `for (let i = 1; i <= 5; i++) {\n  console.log("Step " + i + ": Keep coding in JS!");\n}`,
-                    fib: `let a = 0, b = 1, seq = [];\nfor (let i = 0; i < 8; i++) {\n  seq.push(a);\n  [a, b] = [b, a + b];\n}\nconsole.log("Fibonacci:", seq.join(", "));`,
-                    grade: `const score = 92;\nif (score >= 90) console.log("Grade: A+ (Outstanding!)");\nelse if (score >= 75) console.log("Grade: A (Great work!)");\nelse console.log("Keep practicing!");`
+                    custom: `// Write your own JavaScript code below!\nconst academy = "MK Coding Academy";\nconsole.log("Welcome to " + academy + "!");\nfor (let i = 1; i <= 3; i++) {\n  console.log(\`Lesson \${i}: Learn. Build. Succeed.\`);\n}`,
+                    hello: `const students = ["Aarav", "Diya", "Krishvitha"];\nstudents.forEach(s => console.log(\`Hello, \${s}! Happy coding.\`));`,
+                    fibonacci: `let a = 0, b = 1, res = [];\nfor (let i = 0; i < 8; i++) {\n  res.push(a);\n  [a, b] = [b, a + b];\n}\nconsole.log("Fibonacci:", res.join(", "));`,
+                    grade: `const score = 94;\nconst grade = score >= 90 ? "A+ (Distinction)" : score >= 75 ? "A" : "B";\nconsole.log(\`Score: \${score} -> Grade: \${grade}\`);`
                 }
             };
 
             let currentLang = 'python';
-            let currentTab = 'custom';
             const editor = document.getElementById('code-editor');
-            const terminalOutput = document.getElementById('terminal-output');
-            const terminalStatus = document.getElementById('terminal-status');
-            const runBtn = document.getElementById('run-code-btn');
-            const clearBtn = document.getElementById('clear-code-btn');
+            const output = document.getElementById('code-output');
+            const status = document.getElementById('terminal-status');
+            const filename = document.getElementById('editor-filename');
 
-            function loadSnippet() {
-                editor.value = snippets[currentLang][currentTab];
-                terminalStatus.textContent = currentLang === 'python' ? 'Ready — Python 3 (Skulpt)' : 'Ready — JavaScript';
+            function loadSnippet(key) {
+                editor.value = snippets[currentLang][key] || '';
+                document.querySelectorAll('.snippet-btn').forEach(btn => {
+                    const active = btn.dataset.snippet === key;
+                    btn.classList.toggle('bg-copper', active);
+                    btn.classList.toggle('text-white', active);
+                    btn.classList.toggle('bg-navy/70', !active);
+                    btn.classList.toggle('text-alabaster/85', !active);
+                });
             }
-            loadSnippet();
 
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     currentLang = btn.dataset.lang;
                     document.querySelectorAll('.lang-btn').forEach(b => {
-                        b.className = b === btn
-                            ? 'lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gold text-navy transition-colors'
-                            : 'lang-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy text-alabaster/80 border border-gold/30 hover:border-gold transition-colors';
+                        const active = b.dataset.lang === currentLang;
+                        b.classList.toggle('bg-gold', active);
+                        b.classList.toggle('text-navy', active);
+                        b.classList.toggle('text-alabaster/80', !active);
                     });
-                    loadSnippet();
+                    filename.textContent = currentLang === 'python' ? 'mk_code_club.py' : 'mk_code_club.js';
+                    status.textContent = currentLang === 'python' ? 'Ready — Python 3 (Skulpt)' : 'Ready — JavaScript';
+                    loadSnippet('custom');
                 });
             });
 
-            document.querySelectorAll('.code-tab').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    currentTab = btn.dataset.tab;
-                    document.querySelectorAll('.code-tab').forEach(b => {
-                        b.className = b === btn
-                            ? 'code-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-copper text-white transition-colors'
-                            : 'code-tab px-3 py-1.5 rounded-lg text-xs font-medium text-alabaster/80 hover:bg-navy-light transition-colors';
-                    });
-                    loadSnippet();
-                });
+            document.querySelectorAll('.snippet-btn').forEach(btn => {
+                btn.addEventListener('click', () => loadSnippet(btn.dataset.snippet));
+            });
+
+            document.getElementById('clear-code-btn').addEventListener('click', () => {
+                editor.value = '';
+                output.textContent = '> Editor cleared. Ready for your code...';
             });
 
             function runCode() {
-                const code = editor.value;
-                const start = performance.now();
-                terminalOutput.className = 'font-mono text-xs text-emerald-300 whitespace-pre-wrap break-words min-h-[72px] max-h-[160px] overflow-y-auto code-scroll';
+                const code = editor.value.trim();
+                if (!code) {
+                    output.textContent = '> Please enter some code first.';
+                    return;
+                }
+                output.textContent = '';
 
                 if (currentLang === 'python') {
                     if (typeof Sk === 'undefined') {
-                        terminalOutput.className = 'font-mono text-xs text-red-400 whitespace-pre-wrap break-words min-h-[72px] max-h-[160px] overflow-y-auto code-scroll';
-                        terminalOutput.textContent = '> Python engine (Skulpt) is still loading. Please check your internet connection and try again.';
-                        terminalStatus.textContent = 'Unavailable';
+                        output.textContent = 'Error: Python engine (Skulpt) is still loading. Please try again.';
                         return;
                     }
-                    terminalStatus.textContent = 'Running Python 3...';
-                    let outText = '';
+                    status.textContent = 'Running Python 3...';
                     Sk.configure({
-                        output: (text) => { outText += text; },
+                        output: (txt) => { output.textContent += txt; },
                         read: (x) => {
-                            if (Sk.builtinFiles === undefined || Sk.builtinFiles['files'][x] === undefined) {
+                            if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined) {
                                 throw "File not found: '" + x + "'";
                             }
-                            return Sk.builtinFiles['files'][x];
-                        }
+                            return Sk.builtinFiles["files"][x];
+                        },
+                        __future__: Sk.python3
                     });
-                    Sk.misceval.asyncToPromise(() => Sk.importMainWithBody('<stdin>', false, code, true))
+                    Sk.misceval.asyncToPromise(() => Sk.importMainWithBody("<stdin>", false, code, true))
                         .then(() => {
-                            const ms = (performance.now() - start).toFixed(0);
-                            terminalOutput.textContent = outText || '(Executed successfully — no output printed)';
-                            terminalStatus.textContent = `Done in ${ms} ms`;
+                            if (!output.textContent) output.textContent = '> Program finished (no output).';
+                            status.textContent = 'Executed successfully — Python 3';
                         })
-                        .catch((err) => {
-                            terminalOutput.className = 'font-mono text-xs text-red-400 whitespace-pre-wrap break-words min-h-[72px] max-h-[160px] overflow-y-auto code-scroll';
-                            terminalOutput.textContent = err.toString();
-                            terminalStatus.textContent = 'Error';
+                        .catch(err => {
+                            output.textContent = err.toString();
+                            status.textContent = 'Execution error';
                         });
                 } else {
+                    status.textContent = 'Running JavaScript...';
                     const logs = [];
-                    const fakeConsole = { log: (...args) => logs.push(args.map(a => String(a)).join(' ')) };
+                    const customConsole = {
+                        log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '))
+                    };
                     try {
-                        new Function('console', code)(fakeConsole);
-                        const ms = (performance.now() - start).toFixed(0);
-                        terminalOutput.textContent = logs.join('\n') || '(Executed successfully — no output printed)';
-                        terminalStatus.textContent = `Done in ${ms} ms`;
+                        new Function('console', code)(customConsole);
+                        output.textContent = logs.length ? logs.join('\n') : '> Program finished (no output).';
+                        status.textContent = 'Executed successfully — JavaScript';
                     } catch (err) {
-                        terminalOutput.className = 'font-mono text-xs text-red-400 whitespace-pre-wrap break-words min-h-[72px] max-h-[160px] overflow-y-auto code-scroll';
-                        terminalOutput.textContent = err.toString();
-                        terminalStatus.textContent = 'Error';
+                        output.textContent = 'Error: ' + err.message;
+                        status.textContent = 'Execution error';
                     }
                 }
             }
 
-            runBtn.addEventListener('click', runCode);
-            clearBtn.addEventListener('click', () => {
-                editor.value = '';
-                terminalOutput.textContent = '> Editor cleared. Write your code and click "Run Code".';
-                terminalStatus.textContent = 'Cleared';
-            });
+            document.getElementById('run-code-btn').addEventListener('click', runCode);
             editor.addEventListener('keydown', (e) => {
                 if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                     e.preventDefault();
                     runCode();
                 }
             });
+            loadSnippet('custom');
 
-            // ---------- Curriculum Popup Modal ----------
+            /* ---------- Curriculum Modal ---------- */
             const courseData = {
                 python: {
                     tag: 'Flagship • All Ages',
-                    title: 'Python Programming',
-                    desc: 'Hands-on Python training from absolute beginner foundations to advanced problem solving, automation, and real-world applications.',
-                    modules: [
-                        'Variables, Data Types, Input/Output & Logic Building',
-                        'Conditionals, Loops & Functions',
-                        'Lists, Tuples, Dictionaries & String Manipulation',
-                        'File Handling, Exception Handling & Modules',
-                        'Object-Oriented Programming (OOPs) & Mini Apps'
-                    ],
-                    project: 'Interactive Quiz / Expense Tracker & Python Automation Mini-App'
+                    title: 'Python (Basic to Advanced)',
+                    desc: 'Build strong programming logic from scratch and advance into real-world scripting, OOPs, and data handling.',
+                    topics: ['Variables, Data Types & Operators', 'Conditions, Loops & Pattern Programs', 'Functions, Recursion & Modules', 'Lists, Tuples, Dictionaries & Sets', 'File Handling & Exception Handling', 'Object-Oriented Programming (OOPs) & Mini-Projects']
                 },
                 cbse: {
-                    tag: 'School Track',
+                    tag: 'Board Exam Track',
                     title: 'CBSE Grades 11–12 (CS / IP)',
-                    desc: 'Curriculum-aligned coaching built by an experienced CBSE educator to ensure strong conceptual clarity and top board exam confidence.',
-                    modules: [
-                        'Python Revision Tour, Functions & File Handling',
-                        'Data Handling with Pandas & Matplotlib (IP)',
-                        'SQL Queries, Joins, Grouping & Constraints',
-                        'Python–MySQL Connectivity & Practical Records',
-                        'Previous Year Board Papers & Viva Preparation'
-                    ],
-                    project: 'Complete CBSE Board Practical Record & Working Database App'
+                    desc: 'Complete NCERT-aligned preparation designed to boost both conceptual clarity and board exam practical scores.',
+                    topics: ['Python Fundamentals & Revision Tour', 'Functions, Text/Binary/CSV File Handling', 'MySQL Queries, Joins & Connectivity', 'Pandas Series/DataFrames & Matplotlib (IP)', 'Stack Implementation & Output Tracing', 'Previous Year Papers & Mock Practicals']
                 },
                 sql: {
-                    tag: 'Data & Databases',
-                    title: 'SQL & Data Handling',
-                    desc: 'Master relational databases and structured querying for analytics, backend development, and CBSE board exams.',
-                    modules: [
-                        'RDBMS Concepts, Tables & Constraints',
-                        'DDL & DML Commands (CREATE, INSERT, UPDATE, DELETE)',
-                        'SELECT, WHERE, ORDER BY, GROUP BY & HAVING',
-                        'JOINs, Subqueries & Aggregate Functions',
-                        'Connecting SQL Databases with Python'
-                    ],
-                    project: 'Student / Sales Database Schema & Analytical Query Suite'
+                    tag: 'Data Handling',
+                    title: 'SQL & Relational Databases',
+                    desc: 'Master relational database design and analytical querying for academic projects and IT careers.',
+                    topics: ['DDL & DML Commands (CREATE, ALTER, INSERT)', 'SELECT Filtering, Sorting & Constraints', 'GROUP BY, HAVING & Aggregate Functions', 'INNER, LEFT, RIGHT & Self Joins', 'Subqueries & Basic Normalization', 'Python + MySQL Connectivity Projects']
                 },
-                htmlcss: {
+                web: {
                     tag: 'Web Foundations',
                     title: 'HTML & CSS',
-                    desc: 'Design clean, responsive, mobile-friendly websites from scratch using modern semantic HTML and CSS.',
-                    modules: [
-                        'HTML5 Structure, Forms, Tables & Semantics',
-                        'CSS Box Model, Colors, Typography & Spacing',
-                        'Flexbox & CSS Grid Responsive Layouts',
-                        'Mobile-First Design & Transitions',
-                        'Publishing Your First Website'
-                    ],
-                    project: 'Personal Responsive Portfolio Landing Page'
+                    desc: 'Design clean, responsive, mobile-friendly websites from the ground up using modern web standards.',
+                    topics: ['Semantic HTML5 Structure & Forms', 'CSS Selectors, Box Model & Typography', 'Flexbox & CSS Grid Layouts', 'Responsive Media Queries', 'Portfolio & Landing Page Project']
                 },
-                javascript: {
+                js: {
                     tag: 'Interactive Web',
                     title: 'JavaScript',
-                    desc: 'Bring web pages to life with DOM manipulation, events, dynamic state, and clean programming logic.',
-                    modules: [
-                        'Variables, Functions, Arrays & Objects',
-                        'DOM Selection, Updates & Event Listeners',
-                        'Form Validation & Interactive Components',
-                        'Timers, LocalStorage & Error Handling',
-                        'Mini-App Architecture & Debugging'
-                    ],
-                    project: 'Interactive Task Manager / Calculator Web App'
+                    desc: 'Bring websites to life with interactive DOM updates, event listeners, and modern ES6+ logic.',
+                    topics: ['Variables, Functions & Arrow Syntax', 'Arrays, Objects & Higher-Order Methods', 'DOM Manipulation & Event Handling', 'Form Validation & Dynamic UI Components', 'Mini Interactive Web Apps']
                 },
                 powerbi: {
-                    tag: 'Analytics & BI',
+                    tag: 'Analytics & Reporting',
                     title: 'Power BI with DAX',
-                    desc: 'Turn raw spreadsheets and databases into interactive executive dashboards with DAX formulas.',
-                    modules: [
-                        'Power Query Data Cleaning & Transformation',
-                        'Star Schema Data Modeling & Relationships',
-                        'Core DAX Measures, CALCULATE & Filter Context',
-                        'Time Intelligence (YTD, MTD, YoY Growth)',
-                        'Interactive Report Design & Publishing'
-                    ],
-                    project: 'End-to-End Business Sales & KPI Analytics Dashboard'
-                },
-                java: {
-                    tag: 'OOPs & Apps',
-                    title: 'Java Programming',
-                    desc: 'Strong foundation in core Java and Object-Oriented Programming for academic and software careers.',
-                    modules: [
-                        'Java Syntax, Data Types & Control Flow',
-                        'Classes, Objects, Constructors & Methods',
-                        'Inheritance, Polymorphism, Abstraction & Encapsulation',
-                        'Arrays, Strings & Collections Basics',
-                        'Exception Handling & Structured Logic'
-                    ],
-                    project: 'Console-Based Banking / Library Management System'
+                    desc: 'Transform raw business datasets into executive-ready, interactive dashboards.',
+                    topics: ['Data Import & Power Query Cleaning', 'Star Schema & Data Modeling', 'DAX Calculated Columns & Measures', 'CALCULATE, FILTER & Time Intelligence', 'Interactive Dashboards & Publishing']
                 }
             };
 
             const modal = document.getElementById('course-modal');
-            const modalTag = document.getElementById('modal-tag');
-            const modalTitle = document.getElementById('modal-title');
-            const modalDesc = document.getElementById('modal-desc');
-            const modalModules = document.getElementById('modal-modules');
-            const modalProject = document.getElementById('modal-project');
-            const modalBookBtn = document.getElementById('modal-book-btn');
-            const courseSelect = document.getElementById('course-select');
-            let activeCourseTitle = 'Python Programming';
+            const mTag = document.getElementById('modal-tag');
+            const mTitle = document.getElementById('modal-title');
+            const mDesc = document.getElementById('modal-desc');
+            const mTopics = document.getElementById('modal-topics');
 
             function closeModal() { modal.classList.add('hidden'); }
             document.getElementById('close-modal-btn').addEventListener('click', closeModal);
-            document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-dismiss-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-book-btn').addEventListener('click', closeModal);
             modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
             document.querySelectorAll('.course-card').forEach(card => {
                 card.addEventListener('click', () => {
-                    const data = courseData[card.dataset.course];
-                    if (!data) return;
-                    activeCourseTitle = data.title;
-                    modalTag.textContent = data.tag;
-                    modalTitle.textContent = data.title;
-                    modalDesc.textContent = data.desc;
-                    modalModules.innerHTML = data.modules.map(m => `<li>${m}</li>`).join('');
-                    modalProject.textContent = data.project;
+                    const info = courseData[card.dataset.course];
+                    if (!info) return;
+                    mTag.textContent = info.tag;
+                    mTitle.textContent = info.title;
+                    mDesc.textContent = info.desc;
+                    mTopics.innerHTML = info.topics.map(t => `<li>${t}</li>`).join('');
                     modal.classList.remove('hidden');
                 });
             });
 
-            modalBookBtn.addEventListener('click', () => {
-                if (courseSelect) courseSelect.value = activeCourseTitle;
-                closeModal();
-                document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
-            });
-
-            // ---------- FAQ Accordion ----------
+            /* ---------- FAQ Accordion ---------- */
             document.querySelectorAll('.faq-toggle').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const content = btn.nextElementSibling;
                     const icon = btn.querySelector('.faq-icon');
                     const isOpen = !content.classList.contains('hidden');
-                    content.classList.toggle('hidden');
-                    icon.textContent = isOpen ? '+' : '−';
+                    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+                    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+                    if (!isOpen) {
+                        content.classList.remove('hidden');
+                        icon.textContent = '−';
+                    }
                 });
             });
 
-            // ---------- Validated WhatsApp Booking Form ----------
-            const bookingForm = document.getElementById('booking-form');
-            const bookingFeedback = document.getElementById('booking-feedback');
-            bookingForm.addEventListener('submit', (e) => {
+            /* ---------- WhatsApp Demo Booking Form ---------- */
+            const demoForm = document.getElementById('demo-form');
+            const feedback = document.getElementById('form-feedback');
+            demoForm.addEventListener('submit', (e) => {
                 e.preventDefault();
                 const name = document.getElementById('student-name').value.trim();
-                const age = document.getElementById('age-group').value;
+                const phone = document.getElementById('student-phone').value.trim();
                 const course = document.getElementById('course-select').value;
-                const slot = document.getElementById('preferred-slot').value;
+                const level = document.getElementById('learner-level').value;
                 const notes = document.getElementById('student-notes').value.trim();
 
-                if (!name) return;
+                const msg = [
+                    'Hello MK Coding Academy! I would like to book a Free Demo Class.',
+                    `Student Name: ${name}`,
+                    `Phone / WhatsApp: ${phone}`,
+                    `Course: ${course}`,
+                    `Category: ${level}`,
+                    notes ? `Notes: ${notes}` : ''
+                ].filter(Boolean).join('\n');
 
-                const msg = `Hello MK Coding Academy!%0A` +
-                    `Name: ${encodeURIComponent(name)}%0A` +
-                    `Category: ${encodeURIComponent(age)}%0A` +
-                    `Course: ${encodeURIComponent(course)}%0A` +
-                    `Preferred Slot: ${encodeURIComponent(slot)}` +
-                    (notes ? `%0ANotes: ${encodeURIComponent(notes)}` : '');
-
-                const waUrl = `https://wa.me/919880511174?text=${msg}`;
-                bookingFeedback.classList.remove('hidden');
-                bookingFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Click below to send your demo enquiry on WhatsApp:<br/><a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-bold text-emerald-700 underline">Open WhatsApp Enquiry &rarr;</a>`;
+                const waUrl = `https://wa.me/919880511174?text=${encodeURIComponent(msg)}`;
+                feedback.textContent = 'Opening WhatsApp to send your enquiry...';
+                feedback.classList.remove('hidden');
                 window.open(waUrl, '_blank', 'noopener,noreferrer');
             });
-        });
+        })();
     </script>
 </body>
 </html>
